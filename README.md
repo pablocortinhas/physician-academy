@@ -41,7 +41,7 @@ Depois abra http://localhost:8000.
 ## Contas e acesso
 
 - A **primeira tela é o login**. Nenhuma página abre sem entrar, exceto Termos e Privacidade.
-- Conta inicial **`docdoc`**: entra **sem senha** e é administradora (vê todos os cursos e abre o Painel Administrativo).
+- Conta inicial **`teste`**, senha **`teste`**: é administradora (vê todos os cursos e abre o Painel Administrativo).
 - Qualquer pessoa pode **criar conta** (nome, usuário, e-mail e senha com 6+ caracteres) e navegar pelo fórum, pelo catálogo e pelo conteúdo gratuito.
 - **As aulas dos cursos só abrem para quem pagou** (matriculado) ou para administradores. Um curso fica liberado de dois jeitos:
   1. o usuário compra pelo carrinho ou pelo botão "Comprar Agora" (checkout de demonstração);

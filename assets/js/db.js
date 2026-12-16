@@ -43,13 +43,16 @@ const DB = {
   toggleBookmark(email,slug){ return this._toggle('pa_bookmarks',email,slug); },
   hasBookmark(email,slug){ return this._has('pa_bookmarks',email,slug); },
 };
-/* Conta inicial "docdoc": administradora e sem senha (entra só com o nome de usuário).
-   Pode liberar acesso a cursos para outros usuários no Painel Administrativo. */
+/* Conta inicial de demonstração: usuário "teste", senha "teste", administradora.
+   Pode liberar acesso a cursos para outros usuários no Painel Administrativo.
+   A antiga conta "docdoc" (sem senha) é removida dos navegadores que já a tinham salva,
+   para não sobrar um administrador que entra sem senha. */
 function seedFirstAccount(){
-  const users = DB.users();
-  if(!users.find(u=>u.username==='docdoc')){
-    users.unshift({name:'docdoc', username:'docdoc', email:'', password:'', noPassword:true, isAdmin:true, photo:null});
+  const users = DB.users().filter(u=>u.username!=='docdoc');
+  if(!users.find(u=>u.username==='teste')){
+    users.unshift({name:'teste', username:'teste', email:'', password:'teste', isAdmin:true, photo:null});
   }
+  if(DB.session()==='docdoc') DB.setSession(null);
   users.forEach(u=>{ if(u.photo==='instructor.jpg') u.photo = INSTRUCTOR.photo; }); // caminho salvo pela versão antiga
   DB.saveUsers(users);
 }
