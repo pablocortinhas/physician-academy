@@ -13,7 +13,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/checar-sintaxe.js",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/checar-sintaxe.js\"",
             "timeout": 60
           }
         ]

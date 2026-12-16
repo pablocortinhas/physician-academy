@@ -3,7 +3,9 @@
 # mostrar de qual computador veio cada edição. O nome vem de "git config padrao.maquina"
 # (gravado pelo INSTALAR NESTE COMPUTADOR.bat do padrão), depois de "maestro.maquina"
 # (repositório do MAESTRO) e, sem nenhum dos dois, do nome do Windows.
-# Ativar no projeto: git config core.hooksPath tools/git-hooks
+# Ativar no projeto: git config core.hooksPath <pasta onde este arquivo está>.
+# Mensagem vazia (só comentários) fica como está: assim apagar a mensagem no editor ainda cancela o commit.
+grep -v '^#' "$1" | grep -q '[^[:space:]]' || exit 0
 maquina=$(git config --get padrao.maquina)
 [ -z "$maquina" ] && maquina=$(git config --get maestro.maquina)
 [ -z "$maquina" ] && maquina=${COMPUTERNAME:-$(hostname)}
