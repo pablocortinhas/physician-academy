@@ -581,6 +581,18 @@ function renderAbout(){
       <p class="author-bio">${instructorBio()}</p>
       <a href="#/academy" class="btn btn-primary btn-sm">${T('btn_view_courses')}</a>
     </div>
+  </div>
+  <div class="container media-section">
+    <h2 class="section-title">${T('about_media_h')}</h2>
+    <p class="section-sub">${T('about_media_sub')}</p>
+    <div class="media-grid">
+      ${MEDIA.map(m=>`<div>
+        <div class="video-card">
+          <button class="video-poster yt-poster" data-yt="${m.yt}" data-yt-title="${esc(mediaTitle(m))}" style="background-image:url('https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg')" aria-label="${T('play_word')}: ${esc(mediaTitle(m))}"><span class="play-btn">${icon('play',34)}</span></button>
+        </div>
+        <div class="video-caption"><span><b>${esc(mediaTitle(m))}</b></span><span>${esc(m.source)}</span></div>
+      </div>`).join('')}
+    </div>
   </div></div>`;
 }
 function renderContact(){

@@ -15,6 +15,15 @@ function instructorRole(){ return (INSTRUCTOR.i18n[LANG] && INSTRUCTOR.i18n[LANG
 function instructorBio(){ return LANG==='pt' ? INSTRUCTOR.bio : (INSTRUCTOR.bio_i18n[LANG] || INSTRUCTOR.bio); }
 function instructorAvatar(size){ return `<span class="avatar" style="width:${size}px;height:${size}px;"><img src="${INSTRUCTOR.photo}" alt="${INSTRUCTOR.name}"></span>`; }
 
+/* Entrevistas do instrutor na imprensa (vídeos do YouTube, pelo id do link watch?v=). */
+const MEDIA = [
+  {yt:"IFdrZi03U5E", source:"Sportfit", title:"Entrevista para a academia Sportfit",
+   i18n:{en:"Interview for Sportfit gym", es:"Entrevista para el gimnasio Sportfit", fr:"Entretien pour la salle Sportfit"}},
+  {yt:"RfKtsu6ECTQ", source:"Rádio Clube News", title:"Médico da Confederação Brasileira de Voleibol (CBV)",
+   i18n:{en:"Physician for the Brazilian Volleyball Confederation (CBV)", es:"Médico de la Confederación Brasileña de Voleibol (CBV)", fr:"Médecin de la Confédération Brésilienne de Volley-ball (CBV)"}},
+];
+function mediaTitle(m){ return (LANG!=='pt' && m.i18n[LANG]) || m.title; }
+
 const CATEGORIES = [
   {id:"esportiva", key:"cat_esportiva", icon:"run"}, {id:"ortopedia", key:"cat_ortopedia", icon:"bone"},
   {id:"cardio", key:"cat_cardio", icon:"heartPulse"}, {id:"farmaco", key:"cat_farmaco", icon:"pill"}, {id:"nutro", key:"cat_nutro", icon:"apple"},

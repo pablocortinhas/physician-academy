@@ -414,6 +414,9 @@ section{padding:56px 0;}
 .course-stats span{display:inline-flex;align-items:center;gap:8px;}
 .video-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--navy-900);aspect-ratio:16/9.3;box-shadow:var(--shadow);}
 .video-card video{width:100%;height:100%;object-fit:cover;display:block;background:#000;}
+/* capa do YouTube (hqdefault) é 4:3 com tarjas pretas: ampliar para mostrar só a área 16:9 */
+.video-poster.yt-poster{background-size:auto 134%;}
+.video-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
 .video-poster{position:absolute;inset:0;border:none;padding:0;background:center/cover no-repeat;display:flex;align-items:center;justify-content:center;}
 .video-poster::before{content:"";position:absolute;inset:0;background:rgba(11,33,70,.18);}
 .play-btn{position:relative;width:78px;height:78px;border-radius:50%;background:rgba(20,26,40,.72);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;}
@@ -538,6 +541,8 @@ section{padding:56px 0;}
 .page-hero h1{max-width:22ch;font-size:40px;}
 .inner-page{padding:40px 0 56px;}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start;}
+.media-section{margin-top:48px;}
+.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px;}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 8px;}
 .stat-tile{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
 .stat-tile b{display:block;font-size:26px;font-weight:700;color:var(--blue-600);}
@@ -563,7 +568,7 @@ section{padding:56px 0;}
 .result-topic b{display:block;color:var(--blue-700);font-size:16.5px;margin-bottom:4px;}
 .result-topic span{font-size:14px;color:var(--text-2);}
 @media (max-width:900px){ .about-grid,.contact-grid,.admin-grid{grid-template-columns:minmax(0,1fr);} .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:620px){ .card-grid,.stat-row{grid-template-columns:minmax(0,1fr);} .page-hero h1{font-size:30px;} }
+@media (max-width:620px){ .card-grid,.stat-row,.media-grid{grid-template-columns:minmax(0,1fr);} .page-hero h1{font-size:30px;} }
 
 /* ==========================================================================
    RODAPÉ

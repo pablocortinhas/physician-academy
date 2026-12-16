@@ -2,6 +2,7 @@
    Sobrescrevem ou complementam as chaves de i18n.js. Toda chave nova entra nas 4 línguas. */
 const TR_V2 = {
   pt:{
+    about_media_h:"Na mídia", about_media_sub:"Entrevistas do Dr. Selênio Campos Filho sobre medicina do esporte.",
     hero_title:"Conectando Médicos, Compartilhando Conhecimento",
     hero_lede:"Participe do maior fórum médico gratuito de medicina esportiva e aprimore sua carreira com cursos especializados.",
     btn_forum_free:"Acessar Fórum Gratuito", btn_view_courses:"Ver Cursos", btn_explore_forum:"Explorar Fórum", btn_view_catalog:"Ver Catálogo",
@@ -61,6 +62,7 @@ const TR_V2 = {
     account_area_note:"Versão de demonstração: contas, compras e progresso ficam salvos neste navegador.",
   },
   en:{
+    about_media_h:"In the media", about_media_sub:"Interviews with Dr. Selênio Campos Filho on sports medicine.",
     hero_title:"Connecting Physicians, Sharing Knowledge",
     hero_lede:"Join the largest free sports medicine forum and grow your career with specialized courses.",
     btn_forum_free:"Access Free Forum", btn_view_courses:"View Courses", btn_explore_forum:"Explore Forum", btn_view_catalog:"View Catalog",
@@ -120,6 +122,7 @@ const TR_V2 = {
     account_area_note:"Demo version: accounts, purchases and progress are saved in this browser.",
   },
   es:{
+    about_media_h:"En los medios", about_media_sub:"Entrevistas al Dr. Selênio Campos Filho sobre medicina del deporte.",
     hero_title:"Conectando Médicos, Compartiendo Conocimiento",
     hero_lede:"Únete al mayor foro gratuito de medicina deportiva y mejora tu carrera con cursos especializados.",
     btn_forum_free:"Acceder al Foro Gratuito", btn_view_courses:"Ver Cursos", btn_explore_forum:"Explorar Foro", btn_view_catalog:"Ver Catálogo",
@@ -179,6 +182,7 @@ const TR_V2 = {
     account_area_note:"Versión de demostración: cuentas, compras y progreso se guardan en este navegador.",
   },
   fr:{
+    about_media_h:"Dans les médias", about_media_sub:"Entretiens avec le Dr Selênio Campos Filho sur la médecine du sport.",
     hero_title:"Connecter les Médecins, Partager le Savoir",
     hero_lede:"Rejoignez le plus grand forum gratuit de médecine du sport et faites progresser votre carrière avec des cours spécialisés.",
     btn_forum_free:"Accéder au Forum Gratuit", btn_view_courses:"Voir les Cours", btn_explore_forum:"Explorer le Forum", btn_view_catalog:"Voir le Catalogue",

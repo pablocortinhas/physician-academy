@@ -344,6 +344,16 @@ function bindDynamicHandlers(){
   /* --- rolagem suave para âncoras internas --- */
   on('[data-scroll]','click',(el,e)=>{ e.preventDefault(); const t=$(el.getAttribute('data-scroll')); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); const ta=t.querySelector('textarea'); if(ta) setTimeout(()=>ta.focus(),400); } });
 
+  /* --- vídeos do YouTube (página Sobre): a capa vira o player só no clique --- */
+  on('[data-yt]','click',(el)=>{
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.getAttribute('data-yt'))}?autoplay=1&rel=0`;
+    f.title = el.getAttribute('data-yt-title');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
+    el.replaceWith(f);
+  });
+
   /* --- fórum: lista --- */
   on('.cat-item','click',(el)=>{ activeCat = el.getAttribute('data-cat'); rerender(); });
   on('[data-libtab]','click',(el)=>{ libTab = el.getAttribute('data-libtab'); rerender(); });
