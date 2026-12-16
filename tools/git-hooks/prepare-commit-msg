@@ -1,0 +1,10 @@
+#!/bin/sh
+# Acrescenta "Maquina: <nome>" ao fim de toda mensagem de commit, para o histórico
+# mostrar de qual computador veio cada edição. O nome vem de "git config padrao.maquina"
+# (gravado pelo INSTALAR NESTE COMPUTADOR.bat do padrão), depois de "maestro.maquina"
+# (repositório do MAESTRO) e, sem nenhum dos dois, do nome do Windows.
+# Ativar no projeto: git config core.hooksPath tools/git-hooks
+maquina=$(git config --get padrao.maquina)
+[ -z "$maquina" ] && maquina=$(git config --get maestro.maquina)
+[ -z "$maquina" ] && maquina=${COMPUTERNAME:-$(hostname)}
+git interpret-trailers --in-place --if-exists doNothing --trailer "Maquina: $maquina" "$1"

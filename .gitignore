@@ -1,0 +1,8 @@
+# Configuração pessoal do Claude Code (a do projeto, .claude/settings.json, vai no git)
+.claude/settings.local.json
+# Versão antiga e apresentação de 31 MB: ficam só no computador
+legacy/
+materiais/
+# Segredos (Fase 2: chaves só nas variáveis dos serviços)
+.env
+.env.*

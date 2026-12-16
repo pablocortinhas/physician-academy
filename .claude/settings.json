@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "ClaudeInChromeDomain(localhost:8765)",
+      "ClaudeInChromeDomain(127.0.0.1:8765)",
+      "ClaudeInChromeDomain(unsplash.com)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node tools/checar-sintaxe.js",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

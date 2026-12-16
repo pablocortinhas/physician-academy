@@ -57,6 +57,13 @@ cliente médico dono do site.
 5. **Revisão:** entrega com mais de um item ou mais de uma tela passa por uma revisão dedicada (agente revisor ou
    passada separada com o checklist do design system). Na Fase 2, mudança em login, pagamento, acesso aos cursos
    ou dado de aluno passa também por revisão de segurança.
+   Agentes em `.claude/agents/`; quem entra em cada etapa está no mapa `.claude/FLUXO-DO-PEDIDO.md` (papéis em
+   `C:\Users\Pablo\Claude\03-AGENTES.md`). Por regra: `validador` (entrega com mais de um item), `revisor-design`
+   (mudança visual), `auditor-traducao` (texto novo), `revisor-arquitetura` (antes de mudança grande),
+   `revisor-servidor` (Fase 2). Redesign segue a skill `equipe-design`; regras de tela na skill `physician-design`.
+   Ganchos: `.claude/settings.json` roda `node tools/checar-sintaxe.js` depois de cada edição; o
+   `tools/git-hooks/prepare-commit-msg` acrescenta "Maquina:" ao commit (ativar em cada clone com
+   `git config core.hooksPath tools/git-hooks`).
 6. Pendência ou ideia para depois vai para um `DEMANDAS.md` na raiz (criar quando a primeira aparecer) e é dita
    na resposta.
 

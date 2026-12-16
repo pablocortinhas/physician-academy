@@ -11,5 +11,7 @@ Este repositório é público: nunca grave senha, chave, token ou dado de aluno 
 
 Onde o `CLAUDE.md` pede revisão, faça uma passada separada no fim da tarefa com o checklist do design system (e,
 em login, pagamento ou dado de aluno, uma passada de segurança), e corrija o que bloquear antes de responder.
+Os checklists dessas passadas estão em `.claude/agents/` (`validador.md`, `revisor-design.md`,
+`revisor-servidor.md`, `auditor-seguranca.md`): leia o do papel e siga-o.
 
 Responda em português.
