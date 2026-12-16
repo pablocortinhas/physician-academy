@@ -28,6 +28,8 @@ legacy/                    versão antiga em arquivo único (só consulta)
 
 A ordem dos `<script>` no `index.html` importa: cada arquivo usa o que os anteriores definem.
 
+Ao publicar mudança em CSS ou JS, aumente o `?v=` dos links no `index.html`. Sem isso, quem já abriu o site continua com a versão antiga por até 10 minutos, que é o tempo que o GitHub Pages manda o navegador guardar os arquivos.
+
 ## Como rodar localmente
 
 Dê dois cliques no `index.html`. Para simular um servidor de verdade:
