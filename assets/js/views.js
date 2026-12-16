@@ -32,7 +32,7 @@ function coursePct(user,c){ const t=totalLessonsOf(c); return t ? Math.round(don
    ========================================================================== */
 function renderLogin(){
   return `<div class="auth-page">
-    <div class="auth-art" style="background-image:url('assets/img/hero-home.jpg')">
+    <div class="auth-art" style="background-image:url('assets/img/hero-home-medico.jpg')">
       <div>
         <h1>${T('hero_title')}</h1>
         <p>${T('hero_lede')}</p>
@@ -82,7 +82,7 @@ function authPaneSignup(){
    ========================================================================== */
 function renderHome(){
   return `
-  <section class="hero home-hero" style="background-image:url('assets/img/hero-home.jpg')">
+  <section class="hero home-hero" style="background-image:url('assets/img/hero-home-medico.jpg')">
     <div class="container"><div class="hero-copy">
       <h1>${T('hero_title')}</h1>
       <p class="lede">${T('hero_lede')}</p>

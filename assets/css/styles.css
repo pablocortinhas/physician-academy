@@ -219,6 +219,13 @@ section{padding:56px 0;}
 .home-hero{min-height:440px;display:flex;align-items:center;padding:56px 0;}
 .home-hero .hero-copy{max-width:600px;margin-left:clamp(0px,7vw,110px);}
 .home-hero h1{max-width:none;}
+/* Foto da Home (médico examinando o joelho): presa à direita em altura fixa para mostrar o médico
+   inteiro longe do texto; o degradê vai de azul sólido até a borda esquerda da foto (840px = 560px × 1,5,
+   proporção 3:2) e some sobre ela, para não aparecer emenda. No celular vale o fundo padrão do .hero. */
+@media (min-width:721px){
+  .home-hero{background-size:auto 560px;background-position:right 15%;}
+  .home-hero::before{background:linear-gradient(90deg,var(--navy-900) 0,var(--navy-900) calc(100% - 840px),rgba(11,33,70,.85) calc(100% - 640px),rgba(11,33,70,.35) calc(100% - 420px),rgba(11,33,70,0) calc(100% - 250px));}
+}
 .features{padding:36px 0 30px;}
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:980px;margin:0 auto;}
 .feature{display:flex;gap:26px;align-items:center;}
