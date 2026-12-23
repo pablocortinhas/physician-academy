@@ -24,7 +24,7 @@ function getVideoSrc(course){ return course.video; }
 
 /* CONTATO E REDES — usados no rodapé, na página de contato e no formulário. */
 const CONTACT = {
-  email: "selenio7@bol.com.br",
+  email: "physicianacademy@gmail.com",
   instagram: "https://www.instagram.com/drseleniocf/",
   facebook: "https://www.facebook.com/drseleniocf/",
 };
