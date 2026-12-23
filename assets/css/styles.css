@@ -523,11 +523,6 @@ section{padding:56px 0;}
 .cta-box > p{font-size:16px;margin:0 0 22px;}
 .cta-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
 .cta-row ul{margin:0;padding-left:18px;font-size:17px;line-height:1.6;}
-.testimonial{display:flex;gap:16px;align-items:flex-start;margin-top:22px;}
-.testimonial .t-avatar{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;}
-.testimonial .avatar{width:50px;height:50px;background:#fff;}
-.testimonial p{margin:0 0 4px;font-size:14.5px;font-style:italic;}
-.testimonial span{font-size:13.5px;color:var(--text-2);}
 .how{padding:44px 0 56px;max-width:840px;}
 .how h2{text-align:center;font-size:26px;font-weight:700;margin-bottom:30px;}
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;}
@@ -550,10 +545,6 @@ section{padding:56px 0;}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start;}
 .media-section{margin-top:48px;}
 .media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px;}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 8px;}
-.stat-tile{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
-.stat-tile b{display:block;font-size:26px;font-weight:700;color:var(--blue-600);}
-.stat-tile span{font-size:14px;color:var(--text-2);}
 .prose h2{font-size:21px;font-weight:700;margin:26px 0 8px;}
 .prose p,.prose li{font-size:16px;line-height:1.65;color:var(--text);}
 .legal-body{max-width:78ch;}
@@ -575,7 +566,7 @@ section{padding:56px 0;}
 .result-topic b{display:block;color:var(--blue-700);font-size:16.5px;margin-bottom:4px;}
 .result-topic span{font-size:14px;color:var(--text-2);}
 @media (max-width:900px){ .about-grid,.contact-grid,.admin-grid{grid-template-columns:minmax(0,1fr);} .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:620px){ .card-grid,.stat-row,.media-grid{grid-template-columns:minmax(0,1fr);} .page-hero h1{font-size:30px;} }
+@media (max-width:620px){ .card-grid,.media-grid{grid-template-columns:minmax(0,1fr);} .page-hero h1{font-size:30px;} }
 
 /* ==========================================================================
    RODAPÉ

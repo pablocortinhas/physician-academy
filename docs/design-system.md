@@ -68,7 +68,7 @@ Fonte única: **Inter** (Google Fonts), pesos 400/500/600/700.
 | Tag | `.tag`, `.pill`, `.pill-green` | Fundo claro, texto escuro da mesma cor |
 | Hero | `.hero` + variante (`.home-hero`, `.academy-hero`, `.free-hero`, `.page-hero`) | Foto + degradê `--navy-900` da esquerda para a direita (centralizado no catálogo) |
 | Abas | `.tabs` | Sublinhado azul de 3px na aba ativa |
-| Card de curso | `.course-card` | Foto 16:10, selo de categoria, instrutor, estrelas, horas + preço verde. No hover (desktop), "Ver Detalhes" vira "Adicionar ao Carrinho" |
+| Card de curso | `.course-card` | Foto 16:10, selo de categoria, instrutor, estrelas (só com avaliação real), horas + preço verde. No hover (desktop), "Ver Detalhes" vira "Adicionar ao Carrinho" |
 
 ## 6. Cabeçalho e rodapé
 
@@ -87,4 +87,5 @@ Toda string de interface passa por `T('chave')` e existe nas 4 línguas (pt, en,
 - [ ] Botão principal azul; verde só para compra ou sucesso?
 - [ ] Cards com `--radius-lg` e sombra do sistema?
 - [ ] Todo texto no dicionário, nas 4 línguas?
+- [ ] Nenhum depoimento, nota ou número inventado? Sem dado real, o elemento não aparece.
 - [ ] Testado em 390px (mobile) e 1440px (desktop)?

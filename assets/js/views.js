@@ -239,7 +239,7 @@ function renderTopic(slug){
             ${t.body}
           </div>
           <div class="action-bar">
-            <button class="btn btn-light btn-xs ${liked?'on':''}" data-like="topic:${slug}">${icon('heart',16)} ${T('like_word')} (${(t.likes||15)+(liked?1:0)})</button>
+            <button class="btn btn-light btn-xs ${liked?'on':''}" data-like="topic:${slug}">${icon('heart',16)} ${T('like_word')} (${(t.likes||0)+(liked?1:0)})</button>
             <button class="btn btn-light btn-xs" data-scroll="replyForm">${icon('reply',16)} ${T('action_reply_plain')}</button>
             <button class="btn btn-light btn-xs" id="btnShare">${icon('share',16)} ${T('share_word')}</button>
             <span class="spacer"></span>
@@ -286,7 +286,7 @@ function renderTopic(slug){
 /* ==========================================================================
    PHYSICIAN ACADEMY — catálogo
    ========================================================================== */
-let priceFilter='', levelFilter='', specFilter='', courseSort='popular';
+let priceFilter='', levelFilter='', specFilter='', courseSort='featured';
 function courseMatchesSpecialty(c, spec){
   if(!spec) return true;
   const t = (c.tag||'').toLowerCase();
@@ -302,6 +302,9 @@ function courseMatchesPrice(c, p){
 function selectBtn(id, options, value){
   return `<span class="select-btn"><select id="${id}">${options.map(([v,l])=>`<option value="${v}" ${v===value?'selected':''}>${l}</option>`).join('')}</select>${icon('chevronDown',17)}</span>`;
 }
+/* Nota e número de alunos só aparecem quando o curso tem dado real (nunca preencher com exemplo). */
+function hasRating(c){ return parseInt(c.ratingCount,10) > 0; }
+function hasStudents(c){ return parseInt(c.students,10) > 0; }
 function courseCardHTML(c){
   const user = DB.currentUser();
   const access = DB.hasAccess(user, c.slug);
@@ -311,7 +314,7 @@ function courseCardHTML(c){
     <a class="course-thumb" href="#/academy/${c.slug}"><img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"><span class="badge-cat">${esc(tag)}</span></a>
     <h3><a href="#/academy/${c.slug}">${esc(L(c,'title'))}</a></h3>
     <div class="instr-mini">${personAvatar(INSTRUCTOR.name,30)} ${INSTRUCTOR.name}</div>
-    <div class="rating-line">${stars(c.rating)} ${c.rating}/5 (${c.ratingCount} ${T('reviews_word')})</div>
+    ${hasRating(c) ? `<div class="rating-line">${stars(c.rating)} ${c.rating}/5 (${c.ratingCount} ${T('reviews_word')})</div>` : ''}
     <div class="course-foot"><span>${c.hours} ${T('hours_word')} • ${T('video_lessons')}</span><span class="price-green">${esc(c.price)}</span></div>
     <div class="actions">
       ${access
@@ -327,12 +330,13 @@ function renderAcademy(){
   if(levelFilter) list = list.filter(c=>c.level===levelFilter);
   if(priceFilter) list = list.filter(c=>courseMatchesPrice(c,priceFilter));
   const sorters = {
+    featured:()=>0, // ordem do catálogo
     popular:(a,b)=>num(b.students)-num(a.students),
     rating:(a,b)=>num(b.rating)-num(a.rating),
     price_asc:(a,b)=>(a.priceNum||0)-(b.priceNum||0),
     price_desc:(a,b)=>(b.priceNum||0)-(a.priceNum||0),
   };
-  list = list.slice().sort(sorters[courseSort]||sorters.popular);
+  list = list.slice().sort(sorters[courseSort]||sorters.featured);
   const chips = [];
   if(specFilter) chips.push(['spec', T('cat_'+specFilter)]);
   if(levelFilter) chips.push(['level', T('level_'+levelFilter)]);
@@ -348,7 +352,7 @@ function renderAcademy(){
     ${selectBtn('fPrice', [['',T('filter_price')],['p1',T('price_p1')],['p2',T('price_p2')],['p3',T('price_p3')]], priceFilter)}
     ${chips.map(([k,label])=>`<span class="chip">${label}<button data-clear="${k}" aria-label="${T('clear_filters')}">${icon('x',15)}</button></span>`).join('')}
     ${chips.length>1 ? `<button class="clear-all" id="clearAllFilters">${T('clear_filters')}</button>` : ''}
-    <div class="sort-wrap">${selectBtn('fSort', [['popular',T('sort_by')+' '+T('sort_popular')],['rating',T('sort_by')+' '+T('sort_rating')],['price_asc',T('sort_by')+' '+T('sort_price_asc')],['price_desc',T('sort_by')+' '+T('sort_price_desc')]], courseSort)}</div>
+    <div class="sort-wrap">${selectBtn('fSort', [['featured',T('sort_by')+' '+T('sort_featured')], ...(allCourses().some(hasStudents)?[['popular',T('sort_by')+' '+T('sort_popular')]]:[]), ...(allCourses().some(hasRating)?[['rating',T('sort_by')+' '+T('sort_rating')]]:[]),['price_asc',T('sort_by')+' '+T('sort_price_asc')],['price_desc',T('sort_by')+' '+T('sort_price_desc')]], courseSort)}</div>
   </div></div>
   <div class="academy-body"><div class="container academy-layout">
     <div>${list.length ? `<div class="course-grid">${list.map(courseCardHTML).join('')}</div>`
@@ -395,12 +399,12 @@ function renderCourse(slug){
         <h1>${esc(L(c,'title'))}</h1>
         <p class="desc">${esc(L(c,'short'))}</p>
         <div class="instr-big">${personAvatar(INSTRUCTOR.name,78)}
-          <div><b>${INSTRUCTOR.name}</b><small>${instructorRole()}</small><div class="rating-line">${stars(c.rating)} <b>${c.rating}</b> (${c.ratingCount} ${T('reviews_word')})</div></div>
+          <div><b>${INSTRUCTOR.name}</b><small>${instructorRole()}</small>${hasRating(c) ? `<div class="rating-line">${stars(c.rating)} <b>${c.rating}</b> (${c.ratingCount} ${T('reviews_word')})</div>` : ''}</div>
         </div>
         <div class="course-stats">
           <span>${icon('clock',20)} ${c.hours} ${T('hours_word')}</span>
           <span>${icon('video',20)} ${totalLessonsOf(c)||c.lessons} ${T('label_lessons')}</span>
-          <span>${icon('users',20)} ${c.students} ${T('label_students')}</span>
+          ${hasStudents(c) ? `<span>${icon('users',20)} ${c.students} ${T('label_students')}</span>` : ''}
           <span>${icon('certificate',20)} ${T('label_certificate')}</span>
         </div>
       </div>
@@ -436,7 +440,7 @@ function renderCourse(slug){
 
     <div class="course-tabs">
       <div class="tabs" role="tablist">
-        ${[['about','tab_about_course'],['content','tab_content'],['instructor','tab_instructor'],['reviews','tab_reviews']].map(([k,key])=>`<button class="${courseTab===k?'active':''}" data-ctab="${k}">${T(key)}</button>`).join('')}
+        ${[['about','tab_about_course'],['content','tab_content'],['instructor','tab_instructor'], ...(reviews.length?[['reviews','tab_reviews']]:[])].map(([k,key])=>`<button class="${courseTab===k?'active':''}" data-ctab="${k}">${T(key)}</button>`).join('')}
       </div>
     </div>
 
@@ -483,7 +487,7 @@ function renderCourse(slug){
 
     <div class="tab-panel ${courseTab==='reviews'?'active':''}">
       <div class="card card-pad" style="max-width:760px;">
-        <div class="review-summary"><span class="big">${c.rating}</span><div>${stars(c.rating,20)}<div class="muted">${c.ratingCount} ${T('reviews_word')}</div></div></div>
+        ${hasRating(c) ? `<div class="review-summary"><span class="big">${c.rating}</span><div>${stars(c.rating,20)}<div class="muted">${c.ratingCount} ${T('reviews_word')}</div></div></div>` : ''}
         ${reviews.length ? reviews.map(r=>`<div class="review">
           <div class="who-line">${personAvatar(r.who,36)}<div><b>${esc(r.who)}</b><span>${esc(r.role)} · ${r.when}</span></div></div>
           <div style="margin-top:6px;">${stars(r.stars,14)}</div><p>${esc(r.text)}</p></div>`).join('') : `<p class="muted">${T('no_reviews')}</p>`}
@@ -541,10 +545,6 @@ function renderFree(){
         <ul><li>${T('cta_b1')}</li><li>${T('cta_b2')}</li><li>${T('cta_b3')}</li></ul>
         <a href="#/academy" class="btn btn-success btn-lg">${T('cta_btn')}</a>
       </div>
-      <div class="testimonial">
-        <div class="t-avatar"><span class="avatar">${icon('user',26)}</span>${stars(5,10)}</div>
-        <div><p>${T('testimonial')}</p><span>${T('testimonial_author')}</span></div>
-      </div>
     </div>
     <div class="how">
       <h2>${T('how_title')}</h2>
@@ -569,11 +569,6 @@ function renderAbout(){
     <div class="prose">
       <h2 style="margin-top:0;">${T('about_mission_h')}</h2><p>${T('about_mission_p')}</p>
       <h2>${T('about_content_h')}</h2><p>${T('about_content_p')}</p>
-      <div class="stat-row">
-        <div class="stat-tile"><b>5.000+</b><span>${T('about_stat1')}</span></div>
-        <div class="stat-tile"><b>${allCourses().length}</b><span>${T('about_stat2')}</span></div>
-        <div class="stat-tile"><b>4,8/5</b><span>${T('about_stat3')}</span></div>
-      </div>
     </div>
     <div class="card card-pad">
       <h3 class="card-title">${T('about_instructor_h')}</h3>

@@ -164,7 +164,7 @@ const COURSES = [
           fr:{tag:"Médecine du Sport · Orthopédie", title:"Médecine de l'Exercice et du Sport et son Importance en Orthopédie", short:"Du consensus CIO 2020 au protocole d'arrêt cardiaque — les bases à maîtriser."}},
     title:"Medicina do Exercício e do Esporte e sua Importância na Ortopedia",
     short:"Do consenso IOC 2020 ao protocolo de PCR em campo — a base de medicina esportiva que todo ortopedista deveria dominar.",
-    priceNum:597, price:"R$ 597,00", hours:"9", lessons:"31", students:"860", rating:"4,9", ratingCount:"142",
+    priceNum:597, price:"R$ 597,00", hours:"9", lessons:"31",
     video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     modules:[
       {title:"Módulo 1 · Por que monitorar antes da lesão", lessons:[{n:"A lógica da prevenção vs. reação", d:"6:20"},{n:"Padronização de dados: por que ela decide sua prática", d:"8:10"}]},
@@ -183,7 +183,7 @@ const COURSES = [
           es:{tag:"Farmacología Antidopaje", title:"Farmacología Antidopaje para Ortopedistas", short:"Prescribe con seguridad: lista WADA, tiempos de detección y alternativas permitidas."},
           fr:{tag:"Pharmacologie Antidopage", title:"Pharmacologie Antidopage pour les Orthopédistes", short:"Prescrivez en toute sécurité : liste WADA, fenêtres de détection et alternatives autorisées."}},
     title:"Farmacologia Antidoping para Ortopedistas", short:"Prescreva com segurança: lista WADA, tempos de detecção e alternativas permitidas para as queixas mais comuns.",
-    priceNum:349, price:"R$ 349,00", hours:"4", lessons:"14", students:"410", rating:"4,8", ratingCount:"96",
+    priceNum:349, price:"R$ 349,00", hours:"4", lessons:"14",
     video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     modules:[
       {title:"Módulo 1 · A lista WADA na prática ortopédica", lessons:[{n:"Corticoides sistêmicos vs. tópicos", d:"7:10"},{n:"Tramadol e opiáceos: alternativas seguras", d:"6:35"}]},
@@ -195,7 +195,7 @@ const COURSES = [
           es:{tag:"Medicina del Deporte", title:"Control de Carga y Prevención de Lesiones por Sobrecarga", short:"Carga aguda, crónica y tasa de incidencia: herramientas cuantitativas para prevenir lesiones."},
           fr:{tag:"Médecine du Sport", title:"Gestion de la Charge et Prévention des Blessures", short:"Charge aiguë, chronique et taux d'incidence : des outils quantitatifs pour prévenir les blessures."}},
     title:"Controle de Carga e Prevenção de Lesões por Sobrecarga", short:"Carga aguda, carga crônica e taxa de incidência: as ferramentas quantitativas para prevenir lesões antes que aconteçam.",
-    priceNum:397, price:"R$ 397,00", hours:"5", lessons:"16", students:"530", rating:"4,7", ratingCount:"88",
+    priceNum:397, price:"R$ 397,00", hours:"5", lessons:"16",
     video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     modules:[
       {title:"Módulo 1 · Medindo exposição e risco", lessons:[{n:"Taxa de incidência por hora de exposição", d:"6:45"},{n:"Erros comuns de denominador", d:"5:30"}]},
@@ -227,17 +227,7 @@ const FREE = [
          fr:{tag:"Pharmacologie Antidopage", title:"Liste WADA 2024 : L'Essentiel pour le Cabinet", desc:"Substances couramment prescrites par les orthopédistes qui figurent sur la liste interdite."}}},
 ];
 
-/* Avaliações exibidas na aba "Avaliações" da página do curso (conteúdo gerado por usuários — fica no idioma original). */
-const REVIEWS = {
-  "medicina-esporte-ortopedista":[
-    {who:"Dra. Marina Petraglia", role:"Ortopedista do Esporte", stars:5, when:"12/08/2026", text:"O módulo de time-loss mudou a forma como documento lesões no clube. Didática direta, sem enrolação."},
-    {who:"Dr. Henrique Farah", role:"Ortopedista", stars:5, when:"30/07/2026", text:"A parte de doping vale o curso inteiro. Já evitei duas prescrições problemáticas desde que terminei."},
-    {who:"Dr. Thomaz Villela", role:"Médico do Esporte", stars:4, when:"02/07/2026", text:"Excelente conteúdo sobre PCR em campo. Gostaria de mais simulações práticas, mas o material é muito bom."},
-  ],
-  "farmacologia-antidoping":[
-    {who:"Dra. Camila Roriz", role:"Médica do Esporte", stars:5, when:"18/06/2026", text:"Referência rápida que uso toda semana no consultório."},
-  ],
-  "controle-de-carga-prevencao":[
-    {who:"Dr. Bruno Katayama", role:"Fisioterapeuta Esportivo", stars:5, when:"05/05/2026", text:"As planilhas de carga aguda:crônica foram direto para a rotina das categorias de base."},
-  ],
-};
+/* Avaliações da página do curso, por slug: {who, role, stars, when, text}. Só avaliação real, com autorização de
+   quem escreveu. Sem nenhuma, a aba "Avaliações" não aparece. Nota e alunos ficam no próprio curso, em
+   students, rating e ratingCount. */
+const REVIEWS = {};

@@ -448,7 +448,7 @@ function bindDynamicHandlers(){
     const title=$('acTitle').value.trim(), tag=$('acTag').value.trim(), price=$('acPrice').value.trim(), short=$('acShort').value.trim();
     if(!title || !short){ $('acMsg').innerHTML = `<p class="form-msg">${T('err_fill_fields')}</p>`; return; }
     const priceNum = parseFloat((price.match(/[\d.,]+/)||['0'])[0].replace(/\./g,'').replace(',','.')) || 0;
-    DB.addCustomCourse({slug:slugify(title), tag, title, short, price:price||'R$ 0,00', priceNum, level:'iniciante', hours:'—', lessons:'0', students:'0', rating:'5,0', ratingCount:'0', video:COURSES[0].video, img:COURSES[0].img, modules:[]});
+    DB.addCustomCourse({slug:slugify(title), tag, title, short, price:price||'R$ 0,00', priceNum, level:'iniciante', hours:'—', lessons:'0', video:COURSES[0].video, img:COURSES[0].img, modules:[]});
     toast(T('admin_saved')); rerender();
   });
   on('[data-rm-course]','click',(el)=>{ DB.removeCustomCourse(el.getAttribute('data-rm-course')); rerender(); });
