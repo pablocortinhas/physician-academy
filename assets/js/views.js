@@ -10,14 +10,14 @@ function num(s){ const t=String(s||'0').trim().toLowerCase(); if(t.endsWith('k')
 function crumbs(items){
   return `<nav class="crumbs" aria-label="breadcrumb">${items.map((it,i)=>{
     const last = i===items.length-1;
-    const sep = i ? icon('chevronRight',15) : '';
+    const sep = i ? icon('chevronRight',14) : '';
     return sep + (last || !it[1] ? `<span class="current">${it[0]}</span>` : `<a href="${it[1]}">${it[0]}</a>`);
   }).join('')}</nav>`;
 }
 function personAvatar(name, size, photo){
   const s = size||32;
   const src = photo || (name===INSTRUCTOR.name ? INSTRUCTOR.photo : null);
-  return `<span class="avatar" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.36)}px;">${src?`<img src="${src}" alt="">`:initials(name)}</span>`;
+  return `<span class="avatar${s<=28?' avatar-s':s>=64?' avatar-l':''}">${src?`<img src="${src}" alt="">`:initials(name)}</span>`;
 }
 function totalLessonsOf(c){ return (c.modules||[]).reduce((a,m)=>a+m.lessons.length,0); }
 function doneLessonsOf(user,c){
@@ -36,11 +36,6 @@ function renderLogin(){
       <div>
         <h1>${T('hero_title')}</h1>
         <p>${T('hero_lede')}</p>
-        <ul class="auth-perks">
-          <li>${icon('message',20)} ${T('auth_perk1')}</li>
-          <li>${icon('graduation',20)} ${T('auth_perk2')}</li>
-          <li>${icon('certificate',20)} ${T('auth_perk3')}</li>
-        </ul>
       </div>
     </div>
     <div class="auth-panel">
@@ -48,12 +43,12 @@ function renderLogin(){
         <div class="brand"><span class="brand-text"><b>Physician</b><span>Academy &amp; Library</span></span></div>
         <h2>${T('auth_welcome')}</h2>
         <p>${T('auth_sub')}</p>
-        <div class="ud-tabs" role="tablist">
-          <button class="active" data-authtab="login">${T('ud_tab_login')}</button>
-          <button data-authtab="signup">${T('ud_tab_signup')}</button>
+        <div class="ud-tabs">
+          <button class="active" aria-pressed="true" data-authtab="login">${T('ud_tab_login')}</button>
+          <button aria-pressed="false" data-authtab="signup">${T('ud_tab_signup')}</button>
         </div>
         <div id="authPane">${authPaneLogin()}</div>
-        <p class="auth-legal"><a href="#/terms">${T('terms_title')}</a> · <a href="#/privacy">${T('privacy_title')}</a></p>
+        <p class="auth-legal"><a href="#/terms">${T('terms_title')}</a><a href="#/privacy">${T('privacy_title')}</a></p>
       </div>
     </div>
   </div>`;
@@ -63,7 +58,7 @@ function authPaneLogin(){
     <div class="field"><label for="loginId">${T('auth_identifier')}</label><input id="loginId" autocomplete="username" autocapitalize="off"></div>
     <div class="field"><label for="loginPassword">${T('ud_password')}</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
     <div id="loginMsg"></div>
-    <button class="btn btn-primary btn-block btn-lg" type="submit">${T('ud_login_btn')}</button>
+    <button class="btn btn-primary btn-block" type="submit">${T('ud_login_btn')}</button>
   </form>`;
 }
 function authPaneSignup(){
@@ -73,7 +68,7 @@ function authPaneSignup(){
     <div class="field"><label for="suEmail">${T('ud_email')}</label><input id="suEmail" type="email" autocomplete="email"></div>
     <div class="field"><label for="suPassword">${T('ud_password')}</label><input id="suPassword" type="password" autocomplete="new-password"></div>
     <div id="suMsg"></div>
-    <button class="btn btn-primary btn-block btn-lg" type="submit">${T('ud_signup_btn')}</button>
+    <button class="btn btn-primary btn-block" type="submit">${T('ud_signup_btn')}</button>
   </form>`;
 }
 
@@ -83,28 +78,27 @@ function authPaneSignup(){
 function renderHome(){
   return `
   <section class="hero home-hero" style="background-image:url('assets/img/hero-home-medico.jpg')">
-    <div class="container"><div class="hero-copy">
+    <div class="container"><div>
       <h1>${T('hero_title')}</h1>
       <p class="lede">${T('hero_lede')}</p>
       <div class="btnrow">
-        <a href="#/library" class="btn btn-primary btn-lg">${T('btn_forum_free')}</a>
-        <a href="#/academy" class="btn btn-white btn-lg">${T('btn_view_courses')}</a>
+        <a href="#/library" class="btn btn-primary">${T('btn_forum_free')}</a>
+        <a href="#/academy" class="btn btn-white">${T('btn_view_courses')}</a>
       </div>
     </div></div>
   </section>
-  <section class="features"><div class="container">
-    <div class="feature-grid">
-      <div class="feature"><div class="feature-art">${ILLUSTRATIONS.library}</div>
-        <div><h2>Physician Library</h2><p>${T('feat_lib_desc')}</p><a href="#/library" class="btn btn-primary">${T('btn_explore_forum')}</a></div></div>
-      <div class="feature"><div class="feature-art">${ILLUSTRATIONS.academy}</div>
-        <div><h2>Physician Academy</h2><p>${T('feat_aca_desc')}</p><a href="#/academy" class="btn btn-primary">${T('btn_view_catalog')}</a></div></div>
-    </div>
-  </div></section>
-  <div class="stats-band"><div class="container"><div class="stats-grid">
-    <div class="stat-card"><div class="stat-art">${ILLUSTRATIONS.members}</div><div><b>${T('stat_members_h')}</b><span>${T('stat_members_p')}</span></div></div>
-    <div class="stat-card"><div class="stat-art">${ILLUSTRATIONS.calendar}</div><div><b>${T('stat_daily_h')}</b><span>${T('stat_daily_p')}</span></div></div>
-    <div class="stat-card"><div class="stat-art">${ILLUSTRATIONS.shieldBooks}</div><div><b>${T('stat_courses_h')}</b><span>${T('stat_courses_p')}</span></div></div>
-  </div></div></div>`;
+  <div class="container home-cols">
+    <section>
+      <div class="head-row"><h2 class="section-title">Physician Library</h2><a href="#/library">${T('link_view_all')}</a></div>
+      <p class="section-sub">${T('feat_lib_desc')}</p>
+      <div class="line-list">${allTopics().slice(0,4).map(t=>`<a class="line-item" href="#/library/${t.slug}"><b>${esc(L(t,'title'))}</b><span>${esc(t.when)}</span><span>${esc(t.author)}</span></a>`).join('')}</div>
+    </section>
+    <section>
+      <div class="head-row"><h2 class="section-title">Physician Academy</h2><a href="#/academy">${T('cta_btn')}</a></div>
+      <p class="section-sub">${T('feat_aca_desc')}</p>
+      <div class="line-list">${allCourses().slice(0,4).map(c=>`<a class="line-item" href="#/academy/${c.slug}"><b>${esc(L(c,'title'))}</b><span class="price-green">${esc(c.price)}</span><span>${T('level_'+(c.level||'iniciante'))}, ${c.hours} ${T('hours_word')}</span></a>`).join('')}</div>
+    </section>
+  </div>`;
 }
 
 /* ==========================================================================
@@ -125,44 +119,43 @@ function topicRowHTML(t){
     <div class="author">${personAvatar(t.author,24)} ${esc(t.author)}</div>
     <p>${esc(L(t,'excerpt'))}</p>
     <div class="topic-meta">
-      ${tags.map((tg,i)=>`<span class="pill ${i%2?'pill-green':''}">${esc(tg)}</span>`).join('')}
-      <span class="m">${icon('message',17)} ${t.replies} ${T('replies_cap')}</span><span class="dot">•</span>
-      <span class="m">${t.views} ${T('views_cap')}</span><span class="dot">•</span>
+      ${tags.map((tg,i)=>`<span class="tag">${esc(tg)}</span>`).join('')}
+      <span class="m">${t.replies} ${T('replies_cap')}</span>
+      <span class="m">${t.views} ${T('views_cap')}</span>
       <span class="m">${esc(t.when)}</span>
     </div>
-    ${t.body && /formula-box|<table/.test(t.body) ? `<span class="clip">${icon('paperclip',20)}</span>` : ''}
   </a>`;
 }
 function renderLibrary(){
   const cat = CATEGORIES.find(c=>c.id===activeCat) || CATEGORIES[0];
   const list = topicsForList();
-  return `<div class="lib-page"><div class="container"><div class="lib-layout">
+  return `<div class="lib-page"><div class="container">
+    ${crumbs([[T('crumb_home'),'#/'],[T('crumb_library'),'#/library'],[T(cat.key)]])}
+    <h1 class="page-title">${T(cat.key)}</h1>
+    <div class="lib-layout">
     <aside>
       <div class="card cat-card">
         <h2>${T('lib_categories')}</h2>
-        ${CATEGORIES.map(c=>`<button class="cat-item ${c.id===activeCat?'active':''}" data-cat="${c.id}">
-          <span class="cat-ico cat-${c.id}">${icon(c.icon,22)}</span>
+        ${CATEGORIES.map(c=>`<button class="cat-item ${c.id===activeCat?'active':''}" aria-pressed="${c.id===activeCat}" data-cat="${c.id}">
           <span><b>${T(c.key)}</b><span class="count">${allTopics().filter(t=>t.cat===c.id).length} ${T('topics_active')}</span></span>
         </button>`).join('')}
-        <button class="btn btn-primary" id="btnNewTopic">${icon('plus',18)} ${T('btn_create_topic')}</button>
+        <button class="btn btn-primary" data-newtopic>${T('btn_create_topic')}</button>
       </div>
     </aside>
     <div>
-      ${crumbs([[T('crumb_home'),'#/'],[T('crumb_library'),'#/library'],[T(cat.key)]])}
-      <h1 class="page-title">${T(cat.key)}</h1>
-      <div class="tabs" role="tablist">
-        <button class="${libTab==='all'?'active':''}" data-libtab="all">${T('tab_all')}</button>
-        <button class="${libTab==='recent'?'active':''}" data-libtab="recent">${T('tab_recent')}</button>
-        <button class="${libTab==='popular'?'active':''}" data-libtab="popular">${T('tab_popular')}</button>
+      <div class="tabs">
+        <button class="${libTab==='all'?'active':''}" aria-pressed="${libTab==='all'}" data-libtab="all">${T('tab_all')}</button>
+        <button class="${libTab==='recent'?'active':''}" aria-pressed="${libTab==='recent'}" data-libtab="recent">${T('tab_recent')}</button>
+        <button class="${libTab==='popular'?'active':''}" aria-pressed="${libTab==='popular'}" data-libtab="popular">${T('tab_popular')}</button>
       </div>
       <div id="newTopicPanel"></div>
       ${list.length ? `<div class="card topic-list">${list.map(topicRowHTML).join('')}</div>`
-        : `<div class="empty-state"><h3>${T('no_topics_h')}</h3><p>${T('no_topics_p')}</p></div>`}
+        : `<div class="empty-state"><h3>${T('no_topics_h')}</h3><p>${T('no_topics_p')}</p><button class="btn btn-primary" data-newtopic>${T('btn_create_topic')}</button></div>`}
     </div>
     <aside class="lib-aside-right">
-      <div class="card promo-learn" style="background-image:url('assets/img/promo-aprenda-mais.jpg')">
+      <div class="aside-box">
         <h3>${T('learn_more_h')}</h3><p>${T('learn_more_p')}</p>
-        <a href="#/academy" class="btn btn-primary">${T('btn_view_courses')}</a>
+        <a href="#/academy" class="btn btn-outline">${T('btn_view_courses')}</a>
       </div>
     </aside>
   </div></div></div>`;
@@ -204,8 +197,8 @@ function replyHTML(r, user, nested){
     </div>
     <p>${esc(r.text)}</p>
     <div class="reply-foot">
-      <button class="reply-link" data-replyto="${esc(r.who)}">${T('action_reply_plain')}</button>
-      <button class="${liked?'liked':''}" data-like="${r.id}">${icon('heart',16)} ${T('like_word')} (${likes})</button>
+      <button data-replyto="${esc(r.who)}">${T('action_reply_plain')}</button>
+      <button class="${liked?'liked':''}" aria-pressed="${!!liked}" data-like="${r.id}">${T('like_word')} (${likes})</button>
     </div>
   </div>`;
 }
@@ -239,11 +232,10 @@ function renderTopic(slug){
             ${t.body}
           </div>
           <div class="action-bar">
-            <button class="btn btn-light btn-xs ${liked?'on':''}" data-like="topic:${slug}">${icon('heart',16)} ${T('like_word')} (${(t.likes||0)+(liked?1:0)})</button>
-            <button class="btn btn-light btn-xs" data-scroll="replyForm">${icon('reply',16)} ${T('action_reply_plain')}</button>
-            <button class="btn btn-light btn-xs" id="btnShare">${icon('share',16)} ${T('share_word')}</button>
-            <span class="spacer"></span>
-            <button class="btn btn-light btn-xs ${saved?'on':''}" id="btnBookmark" data-slug="${slug}">${icon('bookmark',16)} ${saved?T('saved_word'):T('bookmark_word')}</button>
+            <button class="btn btn-light btn-sm ${liked?'on':''}" aria-pressed="${!!liked}" data-like="topic:${slug}">${T('like_word')} (${(t.likes||0)+(liked?1:0)})</button>
+            <button class="btn btn-light btn-sm" data-scroll="replyForm">${T('action_reply_plain')}</button>
+            <button class="btn btn-light btn-sm" id="btnShare">${T('share_word')}</button>
+            <button class="btn btn-light btn-sm ${saved?'on':''}" aria-pressed="${!!saved}" id="btnBookmark" data-slug="${slug}">${saved?T('saved_word'):T('bookmark_word')}</button>
           </div>
         </article>
 
@@ -257,8 +249,8 @@ function renderTopic(slug){
           ${threads.map(g=> replyHTML(g,user,false) + g.children.map(ch=>replyHTML(ch,user,true)).join('')).join('')}
           <div class="reply-form" id="replyForm">
             <h3>${T('reply_title')}</h3>
-            <textarea id="replyText" rows="3" placeholder="${T('reply_ph')}"></textarea>
-            <button class="btn btn-primary btn-sm" style="margin-top:10px;" id="btnSubmitReply" data-slug="${t.slug}">${T('reply_submit')}</button>
+            <textarea id="replyText" aria-label="${T('reply_title')}" rows="3" placeholder="${T('reply_ph')}"></textarea>
+            <button class="btn btn-primary" id="btnSubmitReply" data-slug="${t.slug}">${T('reply_submit')}</button>
             <p class="hint">${T('forum_local_note')}</p>
           </div>
         </div>
@@ -269,14 +261,13 @@ function renderTopic(slug){
           <h3>${T('about_author_h')}</h3>
           <div class="author-block">${personAvatar(t.author,54)}<div><b>${esc(t.author)}</b><span>${esc(isInstructor?instructorRole():t.role||'')}</span></div></div>
           <p class="author-bio">${isInstructor ? instructorBio() : T('contrib_generic')}</p>
-          ${isInstructor ? `<div class="side-links"><a href="#/about">${icon('user',16)} ${T('profile_word')}</a><a href="#/academy">${icon('book',16)} ${T('publications_word')}</a></div>` : ''}
+          ${isInstructor ? `<div class="side-links"><a href="#/about">${T('profile_word')}</a><a href="#/academy">${T('publications_word')}</a></div>` : ''}
         </div>
         ${related.length ? `<div class="card sidebar-card"><h3>${T('related_topics_h')}</h3>${related.map(r=>`<a class="related-link" href="#/library/${r.slug}">${esc(L(r,'title'))}</a>`).join('')}</div>` : ''}
-        ${flagship ? `<div class="card sidebar-card promo-banner">
+        ${flagship ? `<div class="aside-box">
           <h3>${T('promo_banner_h')}</h3>
-          <a class="promo-inner" href="#/academy/${flagship.slug}" style="background-image:url('assets/img/promo-banner.jpg')">
-            <b>${esc(L(flagship,'title'))}</b><small>${T('promo_banner_sub')}</small><span>${T('promo_banner_cta')} →</span>
-          </a>
+          <p>${esc(L(flagship,'title'))}</p>
+          <a class="btn btn-outline" href="#/academy/${flagship.slug}">${T('promo_banner_cta')}</a>
         </div>` : ''}
       </aside>
     </div>
@@ -300,7 +291,7 @@ function courseMatchesPrice(c, p){
   return true;
 }
 function selectBtn(id, options, value){
-  return `<span class="select-btn"><select id="${id}">${options.map(([v,l])=>`<option value="${v}" ${v===value?'selected':''}>${l}</option>`).join('')}</select>${icon('chevronDown',17)}</span>`;
+  return `<span class="select-btn"><select id="${id}" aria-label="${options[0][1]}">${options.map(([v,l])=>`<option value="${v}" ${v===value?'selected':''}>${l}</option>`).join('')}</select>${icon('chevronDown',17)}</span>`;
 }
 /* Nota e número de alunos só aparecem quando o curso tem dado real (nunca preencher com exemplo). */
 function hasRating(c){ return parseInt(c.ratingCount,10) > 0; }
@@ -311,16 +302,16 @@ function courseCardHTML(c){
   const inCart = DB.cart().includes(c.slug);
   const tag = (L(c,'tag')||'').split('·')[0].trim();
   return `<article class="course-card">
-    <a class="course-thumb" href="#/academy/${c.slug}"><img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"><span class="badge-cat">${esc(tag)}</span></a>
+    <a class="course-thumb" href="#/academy/${c.slug}"><img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"></a>
+    <span class="cat">${esc(tag)}</span>
     <h3><a href="#/academy/${c.slug}">${esc(L(c,'title'))}</a></h3>
-    <div class="instr-mini">${personAvatar(INSTRUCTOR.name,30)} ${INSTRUCTOR.name}</div>
+    <div class="instr-mini">${personAvatar(INSTRUCTOR.name,24)} ${INSTRUCTOR.name}</div>
     ${hasRating(c) ? `<div class="rating-line">${stars(c.rating)} ${c.rating}/5 (${c.ratingCount} ${T('reviews_word')})</div>` : ''}
-    <div class="course-foot"><span>${c.hours} ${T('hours_word')} • ${T('video_lessons')}</span><span class="price-green">${esc(c.price)}</span></div>
+    <div class="course-foot"><span>${c.hours} ${T('hours_word')}</span><span class="price-green">${esc(c.price)}</span></div>
     <div class="actions">
       ${access
-        ? `<a href="#/academy/${c.slug}" class="btn btn-success btn-block">${icon('playCircle',18)} ${T('btn_go_to_course')}</a>`
-        : `<a href="#/academy/${c.slug}" class="btn btn-primary btn-block btn-detail">${T('btn_details')}</a>
-           <button class="btn ${inCart?'btn-light in-cart':'btn-success'} btn-block btn-cart-hover" data-addcart="${c.slug}">${icon(inCart?'check':'cart',18)} ${inCart?T('in_cart'):T('btn_cart')}</button>`}
+        ? `<a href="#/academy/${c.slug}" class="btn btn-primary btn-block">${T('btn_go_to_course')}</a>`
+        : `<button class="btn ${inCart?'btn-light in-cart':'btn-outline'} btn-block" data-addcart="${c.slug}">${inCart?T('in_cart'):T('btn_cart')}</button>`}
     </div>
   </article>`;
 }
@@ -342,26 +333,25 @@ function renderAcademy(){
   if(levelFilter) chips.push(['level', T('level_'+levelFilter)]);
   if(priceFilter) chips.push(['price', T('price_'+priceFilter)]);
   return `
-  <section class="hero academy-hero" style="background-image:url('assets/img/hero-academy.jpg')">
+  <section class="hero" style="background-image:url('assets/img/hero-academy.jpg')">
     <div class="container"><h1>${T('academy_hero_title')}</h1><p class="lede">${T('academy_hero_sub')}</p></div>
   </section>
   <div class="filter-band"><div class="container filter-inner">
-    <label>${T('filter_by')}</label>
+    <span class="filter-label">${T('filter_by')}</span>
     ${selectBtn('fSpec', [['',T('filter_specialty')], ...CATEGORIES.map(c=>[c.id,T(c.key)])], specFilter)}
     ${selectBtn('fLevel', [['',T('filter_level')],['iniciante',T('level_iniciante')],['intermediario',T('level_intermediario')],['avancado',T('level_avancado')]], levelFilter)}
     ${selectBtn('fPrice', [['',T('filter_price')],['p1',T('price_p1')],['p2',T('price_p2')],['p3',T('price_p3')]], priceFilter)}
-    ${chips.map(([k,label])=>`<span class="chip">${label}<button data-clear="${k}" aria-label="${T('clear_filters')}">${icon('x',15)}</button></span>`).join('')}
+    ${chips.map(([k,label])=>`<span class="chip">${label}<button data-clear="${k}" aria-label="${T('admin_remove')}: ${label}">${icon('x',15)}</button></span>`).join('')}
     ${chips.length>1 ? `<button class="clear-all" id="clearAllFilters">${T('clear_filters')}</button>` : ''}
     <div class="sort-wrap">${selectBtn('fSort', [['featured',T('sort_by')+' '+T('sort_featured')], ...(allCourses().some(hasStudents)?[['popular',T('sort_by')+' '+T('sort_popular')]]:[]), ...(allCourses().some(hasRating)?[['rating',T('sort_by')+' '+T('sort_rating')]]:[]),['price_asc',T('sort_by')+' '+T('sort_price_asc')],['price_desc',T('sort_by')+' '+T('sort_price_desc')]], courseSort)}</div>
   </div></div>
   <div class="academy-body"><div class="container academy-layout">
     <div>${list.length ? `<div class="course-grid">${list.map(courseCardHTML).join('')}</div>`
-      : `<div class="empty-state"><h3>${T('no_courses')}</h3><p>${T('no_courses_cta')}</p><button class="btn btn-primary btn-sm" id="clearAllFilters2">${T('clear_filters')}</button></div>`}</div>
-    <aside class="free-promo">
-      <span class="pill-solid">${T('free_promo_label')}</span>
-      <h3>${T('free_promo_h')}</h3>
-      <img src="assets/img/promo-gratuito.jpg" alt="" loading="lazy">
-      <a href="#/free" class="btn btn-primary btn-block">${T('free_promo_btn')}</a>
+      : `<div class="empty-state"><h3>${T('no_courses')}</h3><p>${T('no_courses_cta')}</p><button class="btn btn-primary" id="clearAllFilters2">${T('clear_filters')}</button></div>`}</div>
+    <aside class="aside-box">
+      <h2>${T('free_promo_label')}</h2>
+      <p>${T('free_promo_h')}</p>
+      <a href="#/free" class="btn btn-outline">${T('free_promo_btn')}</a>
     </aside>
   </div></div>`;
 }
@@ -390,64 +380,65 @@ function renderCourse(slug){
 
   const player = access && playerStarted
     ? `<video id="coursePlayer" controls autoplay playsinline src="${getVideoSrc(c)}"></video>`
-    : `<button class="video-poster" id="videoPoster" style="background-image:url('${c.img||'assets/img/course-medicina-esporte.jpg'}')" aria-label="${T('play_word')}"><span class="play-btn">${icon(access?'play':'lock',34)}</span></button>`;
+    : `<button class="video-poster" id="videoPoster" style="background-image:url('${c.img||'assets/img/course-medicina-esporte.jpg'}')" aria-label="${T('play_word')}"><span class="play-btn">${icon(access?'play':'lock',28)}</span></button>`;
 
   return `<div class="course-page"><div class="container">
+    ${crumbs([[T('crumb_home'),'#/'],[T('nav_academy'),'#/academy'],[esc(L(c,'title'))]])}
     <div class="course-top">
       <div>
-        <span class="pill pill-solid">${esc(tag)}</span>
+        <span class="cat">${esc(tag)}</span>
         <h1>${esc(L(c,'title'))}</h1>
         <p class="desc">${esc(L(c,'short'))}</p>
         <div class="instr-big">${personAvatar(INSTRUCTOR.name,78)}
           <div><b>${INSTRUCTOR.name}</b><small>${instructorRole()}</small>${hasRating(c) ? `<div class="rating-line">${stars(c.rating)} <b>${c.rating}</b> (${c.ratingCount} ${T('reviews_word')})</div>` : ''}</div>
         </div>
         <div class="course-stats">
-          <span>${icon('clock',20)} ${c.hours} ${T('hours_word')}</span>
-          <span>${icon('video',20)} ${totalLessonsOf(c)||c.lessons} ${T('label_lessons')}</span>
-          ${hasStudents(c) ? `<span>${icon('users',20)} ${c.students} ${T('label_students')}</span>` : ''}
-          <span>${icon('certificate',20)} ${T('label_certificate')}</span>
+          <span>${c.hours} ${T('hours_word')}</span>
+          <span>${totalLessonsOf(c)||c.lessons} ${T('label_lessons')}</span>
+          ${hasStudents(c) ? `<span>${c.students} ${T('label_students')}</span>` : ''}
+          <span>${T('label_certificate')}</span>
         </div>
       </div>
       <div>
         <div class="video-card" id="lessons">${player}</div>
         <div class="video-caption"><span><b id="playerLessonName">${esc(curLesson.n)}</b></span><span>${curLesson.d||''}</span></div>
-        ${access ? '' : `<div class="video-locked">${icon('lock',16)} ${T('locked_msg')}</div>`}
+        ${access ? '' : `<div class="video-locked">${T('locked_msg')}</div>`}
       </div>
       <div class="buy-col">
         <div class="buy-card">
           ${access ? `
-            <div class="form-ok" style="justify-content:center;font-size:15px;margin-bottom:12px;">${icon('checkCircle',18)} ${T('has_access')}</div>
-            <button class="btn btn-success btn-pill btn-block" id="btnContinue">${icon('playCircle',20)} ${T('continue_watching')}</button>
+            <div class="form-ok">${T('has_access')}</div>
+            <button class="btn btn-primary btn-block" id="btnContinue">${T('continue_watching')}</button>
             <div class="progress-box">
-              <div class="row"><span>${T('progress_label')}</span><span>${done}/${total} · ${pct}%</span></div>
+              <div class="row"><span>${T('progress_label')}</span><span>${done}/${total} (${pct}%)</span></div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-              ${pct===100 && total ? `<button class="btn btn-outline btn-block btn-sm" id="btnCertificate" data-slug="${c.slug}" style="margin-top:8px;font-size:14px;">${icon('award',17)} ${T('btn_certificate')}</button>` : ''}
+              ${pct===100 && total ? `<button class="btn btn-outline btn-block btn-sm" id="btnCertificate" data-slug="${c.slug}">${T('btn_certificate')}</button>` : ''}
             </div>
           ` : `
             <div class="price">${esc(c.price)}</div>
-            <button class="btn btn-success btn-pill btn-block" id="btnBuyCourse" data-slug="${c.slug}">${T('btn_buy')}</button>
-            <button class="btn btn-outline btn-pill btn-block" data-addcart="${c.slug}">${DB.cart().includes(c.slug)?T('in_cart'):T('btn_cart')}</button>
+            <button class="btn btn-success btn-block" id="btnBuyCourse" data-slug="${c.slug}">${T('btn_buy')}</button>
+            <button class="btn btn-outline btn-block" data-addcart="${c.slug}">${DB.cart().includes(c.slug)?T('in_cart'):T('btn_cart')}</button>
+            <div class="perks"><span class="perk">${T('perk_lifetime')}</span><span class="perk">${T('perk_guarantee')}</span></div>
           `}
-          <div class="perks"><span class="perk">${icon('infinity',15)} ${T('perk_lifetime')}</span><span class="perk green">${icon('shield',15)} ${T('perk_guarantee')}</span></div>
         </div>
-        <div class="share-row">
-          <a class="li" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" aria-label="LinkedIn">${icon('linkedin',20)}</a>
-          <a class="tw" href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTxt}" target="_blank" rel="noopener" aria-label="Twitter">${icon('twitter',19)}</a>
-          <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook',20)}</a>
+        <div class="share-row"><span>${T('share_word')}</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTxt}" target="_blank" rel="noopener">X</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
     </div>
 
     <div class="course-tabs">
-      <div class="tabs" role="tablist">
-        ${[['about','tab_about_course'],['content','tab_content'],['instructor','tab_instructor'], ...(reviews.length?[['reviews','tab_reviews']]:[])].map(([k,key])=>`<button class="${courseTab===k?'active':''}" data-ctab="${k}">${T(key)}</button>`).join('')}
+      <div class="tabs">
+        ${[['about','tab_about_course'],['content','tab_content'],['instructor','tab_instructor'], ...(reviews.length?[['reviews','tab_reviews']]:[])].map(([k,key])=>`<button class="${courseTab===k?'active':''}" aria-pressed="${courseTab===k}" data-ctab="${k}">${T(key)}</button>`).join('')}
       </div>
     </div>
 
     <div class="tab-panel ${courseTab==='about'?'active':''}">
       <div class="course-body">
-        <div class="about-course"><p>${esc(L(c,'short'))}</p><p>${T('course_about_p')}</p>
-          <p><b>${T('filter_level')}:</b> ${T('level_'+(c.level||'iniciante'))} · <b>${T('tab_content')}:</b> ${mods.length} ${T('label_modules')}, ${total} ${T('label_lessons')}</p></div>
+        <div class="about-course"><p>${T('course_about_p')}</p>
+          <p><b>${T('filter_level')}:</b> ${T('level_'+(c.level||'iniciante'))}. <b>${T('tab_content')}:</b> ${mods.length} ${T('label_modules')}, ${total} ${T('label_lessons')}</p></div>
         ${learnPanel(c, others)}
       </div>
     </div>
@@ -457,15 +448,14 @@ function renderCourse(slug){
         <div class="card module-acc" id="moduleAcc">
           ${mods.length ? mods.map((m,i)=>`
             <div class="mod ${openModules[i]?'open':''}">
-              <button class="mod-head" data-mod="${i}" aria-expanded="${!!openModules[i]}"><b>${esc(m.title)}</b><small>${m.lessons.length} ${T('label_lessons')}</small>${icon(openModules[i]?'chevronUp':'chevronDown',20)}</button>
+              <button class="mod-head" data-mod="${i}" aria-expanded="${!!openModules[i]}"><b>${esc(m.title.replace(' · ', ': '))}</b><small>${m.lessons.length} ${T('label_lessons')}</small>${icon(openModules[i]?'chevronUp':'chevronDown',20)}</button>
               <div class="mod-body">
                 ${m.lessons.map((l,j)=>{
                   const key=i+'-'+j; const isDone = access && DB.isLessonDone(ukey,c.slug,key);
-                  return `<button class="lesson-line ${currentLessonKey===key?'current':''}" data-lesson="${key}" data-name="${esc(l.n)}" data-dur="${l.d}">
-                    ${access ? `<input type="checkbox" ${isDone?'checked':''} data-progress="${key}" aria-label="${T('mark_done')}">` : `<span class="lock">${icon('lock',18)}</span>`}
-                    ${icon('playCircle',20)}
-                    <span class="lname"><strong>${T('lesson_word')} ${i+1}.${j+1}:</strong> ${esc(l.n)} (${l.d} min)</span>
-                  </button>${currentLessonKey===key && access && playerStarted ? `<div class="lesson-progress"><div></div></div>` : ''}`;
+                  return `<div class="lesson-line ${currentLessonKey===key?'current':''}">
+                    ${access ? `<label class="lesson-check"><input type="checkbox" ${isDone?'checked':''} data-progress="${key}" aria-label="${T('mark_done')}"></label>` : `<span class="lock">${icon('lock',18)}</span>`}
+                    <button data-lesson="${key}" data-name="${esc(l.n)}" data-dur="${l.d}"><span class="lname"><strong>${T('lesson_word')} ${i+1}.${j+1}:</strong> ${esc(l.n)}</span><span class="ldur">${l.d}</span></button>
+                  </div>`;
                 }).join('')}
               </div>
             </div>`).join('') : `<div class="card-pad muted">${T('no_modules')}</div>`}
@@ -475,38 +465,33 @@ function renderCourse(slug){
     </div>
 
     <div class="tab-panel ${courseTab==='instructor'?'active':''}">
-      <div class="card card-pad" style="max-width:760px;">
-        <div class="instr-big">${personAvatar(INSTRUCTOR.name,90)}<div><b style="font-size:19px;">${INSTRUCTOR.name}</b><small>${instructorRole()}</small></div></div>
-        <p class="author-bio" style="font-size:16px;">${instructorBio()}</p>
-        <div class="social-row" style="justify-content:flex-start;">
-          <a href="${CONTACT.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram',24)}</a>
-          <a href="${CONTACT.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook',24)}</a>
-        </div>
+      <div class="medida">
+        <div class="instr-big">${personAvatar(INSTRUCTOR.name,90)}<div><b>${INSTRUCTOR.name}</b><small>${instructorRole()}</small></div></div>
+        <p class="author-bio">${instructorBio()}</p>
       </div>
     </div>
 
     <div class="tab-panel ${courseTab==='reviews'?'active':''}">
-      <div class="card card-pad" style="max-width:760px;">
+      <div class="medida">
         ${hasRating(c) ? `<div class="review-summary"><span class="big">${c.rating}</span><div>${stars(c.rating,20)}<div class="muted">${c.ratingCount} ${T('reviews_word')}</div></div></div>` : ''}
         ${reviews.length ? reviews.map(r=>`<div class="review">
-          <div class="who-line">${personAvatar(r.who,36)}<div><b>${esc(r.who)}</b><span>${esc(r.role)} · ${r.when}</span></div></div>
-          <div style="margin-top:6px;">${stars(r.stars,14)}</div><p>${esc(r.text)}</p></div>`).join('') : `<p class="muted">${T('no_reviews')}</p>`}
+          <div class="who-line">${personAvatar(r.who,36)}<div><b>${esc(r.who)}</b><span>${esc(r.role)}, ${r.when}</span></div></div>
+          <div>${stars(r.stars,14)}</div><p>${esc(r.text)}</p></div>`).join('') : `<p class="muted">${T('no_reviews')}</p>`}
       </div>
     </div>
   </div></div>`;
 }
 function learnPanel(c, others){
   return `<div>
-    <div class="info-panel">
+    <div class="info-panel aside-box">
       <div class="info-cols">
-        <div><h3>${T('heading_learn')}</h3><ul class="check-list">${['learn1','learn2','learn3','learn4','learn5'].map(k=>`<li>${icon('check',16)}<span>${T(k)}</span></li>`).join('')}</ul></div>
-        <div><h3>${T('heading_req')}</h3><ul class="check-list">${['req1','req2','req3'].map(k=>`<li>${icon('check',16)}<span>${T(k)}</span></li>`).join('')}</ul></div>
+        ${c.learn ? `<div><h3>${T('heading_learn')}</h3><ul class="check-list">${c.learn.map(k=>`<li>${T(k)}</li>`).join('')}</ul></div>` : ''}
+        <div><h3>${T('heading_req')}</h3><ul class="check-list">${['req1','req2','req3'].map(k=>`<li>${T(k)}</li>`).join('')}</ul></div>
       </div>
     </div>
     ${others.length ? `
-    <div class="related-head"><h3>${T('related_courses')}</h3>
-      <div class="carousel-nav"><button data-carousel="-1" aria-label="‹">${icon('chevronLeft',18)}</button><button data-carousel="1" aria-label="›">${icon('chevronRight',18)}</button></div></div>
-    <div class="carousel">${others.map(o=>`<a class="mini-course" href="#/academy/${o.slug}"><img src="${o.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"><div><b>${esc(L(o,'title'))}</b><small>${INSTRUCTOR.name}</small><div class="p">${esc(o.price)}</div></div></a>`).join('')}</div>` : ''}
+    <div class="related-head"><h3>${T('related_courses')}</h3></div>
+    <div class="carousel">${others.map(o=>`<a class="mini-course" href="#/academy/${o.slug}"><img src="${o.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"><div><b>${esc(L(o,'title'))}</b><div class="p">${esc(o.price)}</div></div></a>`).join('')}</div>` : ''}
   </div>`;
 }
 
@@ -514,44 +499,40 @@ function learnPanel(c, others){
    CONTEÚDO GRATUITO
    ========================================================================== */
 function renderFree(){
-  const kindIco = {video:'video', pdf:'file', quiz:'quiz'};
   return `
-  <section class="hero free-hero" style="background-image:url('assets/img/hero-free.jpg')">
+  <section class="hero" style="background-image:url('assets/img/hero-free.jpg')">
     <div class="container">
       <h1>${T('free_title')}</h1>
       <p class="lede">${T('free_sub')}</p>
-      <a href="#freeList" class="btn btn-primary" data-scroll="freeList">${T('free_hero_btn')}</a>
+      <div class="btnrow"><a href="#freeList" class="btn btn-primary" data-scroll="freeList">${T('free_hero_btn')}</a></div>
     </div>
   </section>
   <div class="container">
-    <div class="free-list" id="freeList">
+    <div class="free-layout"><div id="freeList">
       ${FREE.map((f,i)=>`
       <article class="free-card">
-        <div class="free-thumb"><img src="${f.img}" alt="" loading="lazy"><span class="badge-free">${T('free_tag')}</span></div>
+        <div class="free-thumb"><img src="${f.img}" alt="" loading="lazy"></div>
         <div>
           <span class="cat">${esc(L(f,'tag'))}</span>
           <h3>${esc(L(f,'title'))}</h3>
           <p>${esc(L(f,'desc'))}</p>
-          <div class="kinds">${(f.kinds||[]).map(k=>`<span>${icon(kindIco[k],17)} ${T('kind_'+k)}</span>`).join('')}<span>${icon('clock',17)} ${f.minutes} ${T('minutes_word')}</span></div>
-          <button class="btn btn-primary btn-block" data-free="${i}">${T('btn_access')}</button>
-          <a class="btn-link" href="#/academy/${f.course}">${T('see_full_course')} ${icon('arrowRight',16)}</a>
+          <div class="kinds">${(f.kinds||[]).map(k=>`<span>${T('kind_'+k)}</span>`).join('')}<span>${f.minutes} ${T('minutes_word')}</span></div>
+          <div class="free-actions"><button class="btn btn-primary" data-free="${i}">${T('btn_access')}</button><a class="btn-link" href="#/academy/${f.course}">${T('see_full_course')}</a></div>
         </div>
       </article>`).join('')}
     </div>
-    <div class="cta-box">
+    <aside class="aside-box">
       <h2>${T('cta_h')}</h2>
       <p>${T('cta_p')}</p>
-      <div class="cta-row">
-        <ul><li>${T('cta_b1')}</li><li>${T('cta_b2')}</li><li>${T('cta_b3')}</li></ul>
-        <a href="#/academy" class="btn btn-success btn-lg">${T('cta_btn')}</a>
-      </div>
-    </div>
+      <ul><li>${T('cta_b1')}</li><li>${T('cta_b2')}</li><li>${T('cta_b3')}</li></ul>
+      <a href="#/academy" class="btn btn-outline">${T('cta_btn')}</a>
+    </aside></div>
     <div class="how">
       <h2>${T('how_title')}</h2>
       <div class="how-grid">
-        <div>${icon('userPlus',46)}<b>${T('how1_h')}</b><p>${T('step1')}</p></div>
-        <div>${icon('monitorPlay',46)}<b>${T('how2_h')}</b><p>${T('step2')}</p></div>
-        <div>${icon('graduation',46)}<b>${T('how3_h')}</b><p>${T('step3')}</p></div>
+        <div><b>${T('how1_h')}</b><p>${T('step1')}</p></div>
+        <div><b>${T('how2_h')}</b><p>${T('step2')}</p></div>
+        <div><b>${T('how3_h')}</b><p>${T('step3')}</p></div>
       </div>
     </div>
   </div>`;
@@ -562,19 +543,20 @@ function renderFree(){
    ========================================================================== */
 function renderAbout(){
   return `
-  <section class="hero page-hero" style="background-image:url('assets/img/hero-about.jpg')">
-    <div class="container"><h1>${T('about_title')}</h1><p class="lede">${T('about_sub')}</p></div>
-  </section>
-  <div class="inner-page"><div class="container about-grid">
+  <div class="inner-page"><div class="container">
+    ${crumbs([[T('crumb_home'),'#/'],[T('foot_about')]])}
+    <h1 class="page-title">${T('about_title')}</h1><p class="page-sub">${T('about_sub')}</p>
+  </div>
+  <div class="container about-grid">
     <div class="prose">
-      <h2 style="margin-top:0;">${T('about_mission_h')}</h2><p>${T('about_mission_p')}</p>
+      <h2>${T('about_mission_h')}</h2><p>${T('about_mission_p')}</p>
       <h2>${T('about_content_h')}</h2><p>${T('about_content_p')}</p>
     </div>
     <div class="card card-pad">
       <h3 class="card-title">${T('about_instructor_h')}</h3>
       <div class="author-block">${personAvatar(INSTRUCTOR.name,72)}<div><b>${INSTRUCTOR.name}</b><span>${instructorRole()}</span></div></div>
       <p class="author-bio">${instructorBio()}</p>
-      <a href="#/academy" class="btn btn-primary btn-sm">${T('btn_view_courses')}</a>
+      <a href="#/academy" class="btn btn-outline">${T('btn_view_courses')}</a>
     </div>
   </div>
   <div class="container media-section">
@@ -583,7 +565,7 @@ function renderAbout(){
     <div class="media-grid">
       ${MEDIA.map(m=>`<div>
         <div class="video-card">
-          <button class="video-poster yt-poster" data-yt="${m.yt}" data-yt-title="${esc(mediaTitle(m))}" style="background-image:url('https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg')" aria-label="${T('play_word')}: ${esc(mediaTitle(m))}"><span class="play-btn">${icon('play',34)}</span></button>
+          <button class="video-poster yt-poster" data-yt="${m.yt}" data-yt-title="${esc(mediaTitle(m))}" style="background-image:url('https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg')" aria-label="${T('play_word')}: ${esc(mediaTitle(m))}"><span class="play-btn">${icon('play',28)}</span></button>
         </div>
         <div class="video-caption"><span><b>${esc(mediaTitle(m))}</b></span><span>${esc(m.source)}</span></div>
       </div>`).join('')}
@@ -603,14 +585,14 @@ function renderContact(){
         </div>
         <div class="field"><label for="ctMsg">${T('contact_msg')}</label><textarea id="ctMsg" rows="6"></textarea></div>
         <div id="ctFeedback"></div>
-        <button class="btn btn-primary" type="submit">${icon('mail',18)} ${T('contact_send')}</button>
+        <button class="btn btn-primary" type="submit">${T('contact_send')}</button>
       </form>
       <div class="card card-pad">
         <h3 class="card-title">${T('contact_direct')}</h3>
-        <div class="author-block" style="margin-bottom:14px;">${personAvatar(INSTRUCTOR.name,54)}<div><b>${INSTRUCTOR.name}</b><span>${instructorRole()}</span></div></div>
-        <a class="contact-line" href="mailto:${CONTACT.email}">${icon('mail',18)} ${CONTACT.email}</a>
-        <a class="contact-line" href="${CONTACT.instagram}" target="_blank" rel="noopener">${icon('instagram',18)} @drseleniocf</a>
-        <a class="contact-line" href="${CONTACT.facebook}" target="_blank" rel="noopener">${icon('facebook',18)} /drseleniocf</a>
+        <div class="author-block">${personAvatar(INSTRUCTOR.name,54)}<div><b>${INSTRUCTOR.name}</b><span>${instructorRole()}</span></div></div>
+        <a class="contact-line" href="mailto:${CONTACT.email}"><span>E-mail</span><b>${CONTACT.email}</b></a>
+        <a class="contact-line" href="${CONTACT.instagram}" target="_blank" rel="noopener"><span>Instagram</span><b>@drseleniocf</b></a>
+        <a class="contact-line" href="${CONTACT.facebook}" target="_blank" rel="noopener"><span>Facebook</span><b>/drseleniocf</b></a>
       </div>
     </div>
   </div></div>`;
@@ -629,10 +611,10 @@ function renderMyCourses(){
       <article class="course-card">
         <a class="course-thumb" href="#/academy/${c.slug}"><img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt=""></a>
         <h3><a href="#/academy/${c.slug}">${esc(L(c,'title'))}</a></h3>
-        <div class="progress-box" style="margin:0 0 12px;"><div class="row"><span>${T('progress_label')}</span><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>
-        <a href="#/academy/${c.slug}" class="btn btn-primary btn-block" style="margin-top:auto;">${T('continue_watching')}</a>
+        <div class="progress-box"><div class="row"><span>${T('progress_label')}</span><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>
+        <a href="#/academy/${c.slug}" class="btn btn-primary btn-block">${T('continue_watching')}</a>
       </article>`; }).join('')}</div>`
-    : `<div class="empty-state"><h3>${T('my_courses_empty_h')}</h3><p>${T('my_courses_empty_p')}</p><a href="#/academy" class="btn btn-primary btn-sm">${T('my_courses_empty_cta')}</a></div>`}
+    : `<div class="empty-state"><h3>${T('my_courses_empty_h')}</h3><p>${T('my_courses_empty_p')}</p><a href="#/academy" class="btn btn-primary">${T('my_courses_empty_cta')}</a></div>`}
     <p class="note">${T('account_area_note')}</p>
   </div></div>`;
 }
@@ -648,11 +630,11 @@ function renderAdmin(){
 
     <div class="card card-pad">
       <h3 class="card-title">${T('admin_users_h')}</h3>
-      <p class="muted" style="margin:-4px 0 10px;">${T('admin_access_note')}</p>
-      <div style="overflow-x:auto;"><table class="admin-table"><tbody>
+      <p class="muted">${T('admin_access_note')}</p>
+      <div class="table-wrap"><table class="admin-table"><tbody>
         ${users.map(u=>{ const k=DB.key(u); return `<tr>
           <td><div class="who-line">${personAvatar(u.name,32,u.photo)}<div><b>${esc(u.name)}</b><span>${esc(u.username?'@'+u.username:'')} ${esc(u.email||'')}</span></div></div></td>
-          <td>${u.isAdmin ? `<span class="tag">${T('admin_role_admin')}</span>` : courses.map(c=>{ const on=DB.isEnrolled(k,c.slug); return `<label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:2px 0;"><input type="checkbox" style="width:auto;" data-grant="${esc(k)}" data-course="${c.slug}" ${on?'checked':''}> ${esc(L(c,'title'))}</label>`; }).join('')}</td>
+          <td>${u.isAdmin ? `<span class="tag">${T('admin_role_admin')}</span>` : courses.map(c=>{ const on=DB.isEnrolled(k,c.slug); return `<label class="check-row"><input type="checkbox" data-grant="${esc(k)}" data-course="${c.slug}" ${on?'checked':''}> ${esc(L(c,'title'))}</label>`; }).join('')}</td>
         </tr>`; }).join('')}
       </tbody></table></div>
     </div>
@@ -665,9 +647,9 @@ function renderAdmin(){
         <div class="field"><label for="acPrice">${T('admin_field_price')}</label><input id="acPrice" placeholder="R$ 297,00"></div>
         <div class="field"><label for="acShort">${T('admin_field_short')}</label><textarea id="acShort" rows="2"></textarea></div>
         <div id="acMsg"></div>
-        <button class="btn btn-primary btn-sm" id="acSubmit">${T('admin_submit_course')}</button>
-        <table class="admin-table" style="margin-top:18px;"><tbody>
-          ${courses.map(c=>`<tr><td>${esc(L(c,'title'))}</td><td>${esc(c.price)}</td><td>${customC.find(x=>x.slug===c.slug)?`<button class="btn btn-light btn-xs" data-rm-course="${c.slug}">${T('admin_remove')}</button>`:`<span class="muted">${T('admin_seed')}</span>`}</td></tr>`).join('')}
+        <button class="btn btn-primary" id="acSubmit">${T('admin_submit_course')}</button>
+        <table class="admin-table"><tbody>
+          ${courses.map(c=>`<tr><td>${esc(L(c,'title'))}</td><td class="nowrap">${esc(c.price)}</td><td>${customC.find(x=>x.slug===c.slug)?`<button class="btn btn-light btn-sm" data-rm-course="${c.slug}">${T('admin_remove')}</button>`:`<span class="muted">${T('admin_seed')}</span>`}</td></tr>`).join('')}
         </tbody></table>
       </div>
       <div class="card card-pad">
@@ -676,9 +658,9 @@ function renderAdmin(){
         <div class="field"><label for="atTitle">${T('admin_field_title')}</label><input id="atTitle"></div>
         <div class="field"><label for="atBody">${T('admin_field_body')}</label><textarea id="atBody" rows="2"></textarea></div>
         <div id="atMsg"></div>
-        <button class="btn btn-primary btn-sm" id="atSubmit">${T('admin_submit_topic')}</button>
-        <table class="admin-table" style="margin-top:18px;"><tbody>
-          ${allTopics().map(t=>`<tr><td>${esc(L(t,'title'))}</td><td>${T('cat_'+t.cat)}</td><td>${customT.find(x=>x.slug===t.slug)?`<button class="btn btn-light btn-xs" data-rm-topic="${t.slug}">${T('admin_remove')}</button>`:`<span class="muted">${T('admin_seed')}</span>`}</td></tr>`).join('')}
+        <button class="btn btn-primary" id="atSubmit">${T('admin_submit_topic')}</button>
+        <table class="admin-table"><tbody>
+          ${allTopics().map(t=>`<tr><td>${esc(L(t,'title'))}</td><td>${T('cat_'+t.cat)}</td><td>${customT.find(x=>x.slug===t.slug)?`<button class="btn btn-light btn-sm" data-rm-topic="${t.slug}">${T('admin_remove')}</button>`:`<span class="muted">${T('admin_seed')}</span>`}</td></tr>`).join('')}
         </tbody></table>
       </div>
     </div>
@@ -699,14 +681,14 @@ function renderSearch(query){
     ${crumbs([[T('crumb_home'),'#/'],[T('crumb_search')]])}
     <h1 class="page-title">${T('crumb_search')}: “${esc(query)}”</h1>
     <p class="page-sub">${total} ${T('results_word')}</p>
-    ${total===0 ? `<div class="empty-state"><h3>${T('search_empty')}</h3></div>` : `
+    ${total===0 ? `<div class="empty-state"><h3>${T('search_empty')}</h3><a href="#/academy" class="btn btn-outline">${T('btn_view_courses')}</a></div>` : `
       ${courses.length ? `<div class="result-group"><h2>${T('search_courses')}</h2><div class="card-grid">${courses.map(courseCardHTML).join('')}</div></div>` : ''}
       ${topics.length ? `<div class="result-group"><h2>${T('search_topics')}</h2><div class="card">${topics.map(t=>`<a class="result-topic" href="#/library/${t.slug}"><b>${esc(L(t,'title'))}</b><span>${esc(L(t,'excerpt'))}</span></a>`).join('')}</div></div>` : ''}`}
   </div></div>`;
 }
 function render404(){
   return `<div class="inner-page"><div class="container">
-    <div class="empty-state"><h3>${T('not_found_h')}</h3><p>${T('not_found_p')}</p><a href="#/" class="btn btn-primary btn-sm">${T('not_found_cta')}</a></div>
+    <div class="empty-state"><h3>${T('not_found_h')}</h3><p>${T('not_found_p')}</p><a href="#/" class="btn btn-primary">${T('not_found_cta')}</a></div>
   </div></div>`;
 }
 
@@ -734,7 +716,7 @@ function legalDoc(kind){
     <h3>8. Retenção</h3><p>Dados são mantidos pelo tempo necessário às finalidades descritas ou conforme exigido por lei, sendo eliminados ou anonimizados após esse período.</p>
   `;
   return `<div class="inner-page"><div class="container">
-    ${DB.currentUser() ? crumbs([[T('crumb_home'),'#/'],[title]]) : `<a class="btn-link" href="#/" style="margin-bottom:16px;">${icon('chevronLeft',16)} ${T('back_to_login')}</a>`}
+    ${DB.currentUser() ? crumbs([[T('crumb_home'),'#/'],[title]]) : `<a class="btn-link" href="#/">${T('back_to_login')}</a>`}
     <div class="legal-body">
       <h1 class="page-title">${title}</h1>
       <p class="content-note">${T('legal_disclaimer')}</p>

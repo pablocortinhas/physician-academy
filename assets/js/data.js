@@ -1,8 +1,8 @@
 /* Physician Academy & Library — conteudo (instrutor, categorias, topicos do forum, cursos, conteudo gratuito) */
 const INSTRUCTOR = {
   name:"Dr. Selênio Campos Filho", photo:"assets/img/instructor.jpg",
-  role:"Médico do Esporte · Cardiologia Esportiva",
-  i18n:{en:{role:"Sports Physician · Sports Cardiology"}, es:{role:"Médico del Deporte · Cardiología del Deporte"}, fr:{role:"Médecin du Sport · Cardiologie du Sport"}},
+  role:"Médico do Esporte, Cardiologia Esportiva",
+  i18n:{en:{role:"Sports Physician, Sports Cardiology"}, es:{role:"Médico del Deporte, Cardiología del Deporte"}, fr:{role:"Médecin du Sport, Cardiologie du Sport"}},
   bio:"Médico da Confederação Brasileira de Vôlei. Coordenador médico da pós-graduação em Medicina do Exercício e do Esporte da Afya e professor da pós-graduação de Nutrologia da Afya. PHSLS pela Sociedade Brasileira de Medicina do Exercício e do Esporte. Antropometrista nível 1 pela ISAK.",
   bio_i18n:{
     en:"Physician for the Brazilian Volleyball Confederation. Medical coordinator of the postgraduate program in Exercise and Sports Medicine at Afya, and professor in the postgraduate Nutrology program at Afya. PHSLS certified by the Brazilian Society of Exercise and Sports Medicine. Level 1 ISAK anthropometrist.",
@@ -25,15 +25,15 @@ const MEDIA = [
 function mediaTitle(m){ return (LANG!=='pt' && m.i18n[LANG]) || m.title; }
 
 const CATEGORIES = [
-  {id:"esportiva", key:"cat_esportiva", icon:"run"}, {id:"ortopedia", key:"cat_ortopedia", icon:"bone"},
-  {id:"cardio", key:"cat_cardio", icon:"heartPulse"}, {id:"farmaco", key:"cat_farmaco", icon:"pill"}, {id:"nutro", key:"cat_nutro", icon:"apple"},
+  {id:"esportiva", key:"cat_esportiva"}, {id:"ortopedia", key:"cat_ortopedia"},
+  {id:"cardio", key:"cat_cardio"}, {id:"farmaco", key:"cat_farmaco"}, {id:"nutro", key:"cat_nutro"},
 ];
 
 const TOPICS = [
-  {slug:"time-loss-padrao-ouro", cat:"esportiva", tags:["Consenso IOC 2020","Gravidade de Lesão"],
-    i18n:{en:{title:"Time-loss: why this severity metric belongs in your practice", excerpt:"The biggest mistake we make as physicians is waiting for the athlete to get injured before acting.", tags:["IOC 2020 Consensus","Injury Severity"]},
-          es:{title:"Time-loss: por qué esta métrica de gravedad debería adoptar tu clínica", excerpt:"El mayor error que cometemos como médicos es esperar a que el atleta se lesione para actuar.", tags:["Consenso COI 2020","Gravedad de la Lesión"]},
-          fr:{title:"Time-loss : pourquoi cette mesure de gravité devrait s'imposer dans votre pratique", excerpt:"La plus grande erreur du médecin est d'attendre que l'athlète se blesse pour agir.", tags:["Consensus CIO 2020","Gravité de la Blessure"]}},
+  {slug:"time-loss-padrao-ouro", cat:"esportiva", tags:["Consenso IOC 2020","Gravidade de lesão"],
+    i18n:{en:{title:"Time-loss: why this severity metric belongs in your practice", excerpt:"The biggest mistake we make as physicians is waiting for the athlete to get injured before acting.", tags:["IOC 2020 consensus","Injury severity"]},
+          es:{title:"Time-loss: por qué esta métrica de gravedad debería adoptar tu clínica", excerpt:"El mayor error que cometemos como médicos es esperar a que el atleta se lesione para actuar.", tags:["Consenso COI 2020","Gravedad de la lesión"]},
+          fr:{title:"Time-loss : pourquoi cette mesure de gravité devrait s'imposer dans votre pratique", excerpt:"La plus grande erreur du médecin est d'attendre que l'athlète se blesse pour agir.", tags:["Consensus CIO 2020","Gravité de la blessure"]}},
     author:"Dr. Selênio Campos Filho", role:"Médico do Esporte",
     title:"Time-Loss: por que essa é a métrica de gravidade que sua clínica deveria adotar",
     excerpt:"O maior erro que cometemos como médico é esperar o atleta se machucar para agir. A padronização do tempo de afastamento muda isso.",
@@ -52,9 +52,9 @@ const TOPICS = [
     ],
     related:["taxa-incidencia-exposicao","carga-treino-aguda-cronica","doping-tramadol-corticoides"]
   },
-  {slug:"taxa-incidencia-exposicao", cat:"esportiva", tags:["Epidemiologia","Carga de Treino"],
-    i18n:{en:{title:"Calculating real risk: why 'injuries per session' is misleading", excerpt:"Sessions vary in duration — dividing injuries by number of sessions is imprecise.", tags:["Epidemiology","Training Load"]},
-          es:{title:"Calculando el riesgo real: por qué 'lesiones por sesión' engaña", excerpt:"Las sesiones varían en duración — dividir lesiones por número de sesiones es impreciso.", tags:["Epidemiología","Carga de Entrenamiento"]},
+  {slug:"taxa-incidencia-exposicao", cat:"esportiva", tags:["Epidemiologia","Carga de treino"],
+    i18n:{en:{title:"Calculating real risk: why 'injuries per session' is misleading", excerpt:"Sessions vary in duration — dividing injuries by number of sessions is imprecise.", tags:["Epidemiology","Training load"]},
+          es:{title:"Calculando el riesgo real: por qué 'lesiones por sesión' engaña", excerpt:"Las sesiones varían en duración — dividir lesiones por número de sesiones es impreciso.", tags:["Epidemiología","Carga de entrenamiento"]},
           fr:{title:"Calculer le risque réel : pourquoi « blessures par séance » induit en erreur", excerpt:"Les séances varient en durée — diviser les blessures par le nombre de séances manque de précision.", tags:["Épidémiologie","Charge d'Entraînement"]}},
     author:"Dra. Marina Petraglia", role:"Ortopedista do Esporte",
     title:"Calculando o risco real: por que 'lesões por sessão' engana",
@@ -66,10 +66,10 @@ const TOPICS = [
     replies_data:[{who:"Dr. Igor Malta", role:"Preparador Físico", when:"há 20 horas", likes:4, text:"Na prática, o desafio é conseguir o dado de horas com precisão em categorias de base."}],
     related:["time-loss-padrao-ouro","carga-treino-aguda-cronica"]
   },
-  {slug:"carga-treino-aguda-cronica", cat:"esportiva", tags:["Controle de Carga","Prevenção"],
-    i18n:{en:{title:"Acute vs. chronic load: the formula that predicts injury risk", excerpt:"High recent load relative to accumulated capacity is a robust predictor of overuse injury.", tags:["Load Management","Prevention"]},
-          es:{title:"Carga aguda vs. crónica: la fórmula que predice el riesgo de lesión", excerpt:"Una carga reciente alta en relación con la capacidad acumulada es un predictor sólido de lesión por sobrecarga.", tags:["Control de Carga","Prevención"]},
-          fr:{title:"Charge aiguë vs. chronique : la formule qui prédit le risque de blessure", excerpt:"Une charge récente élevée par rapport à la capacité accumulée prédit la blessure de surcharge.", tags:["Gestion de la Charge","Prévention"]}},
+  {slug:"carga-treino-aguda-cronica", cat:"esportiva", tags:["Controle de carga","Prevenção"],
+    i18n:{en:{title:"Acute vs. chronic load: the formula that predicts injury risk", excerpt:"High recent load relative to accumulated capacity is a robust predictor of overuse injury.", tags:["Load management","Prevention"]},
+          es:{title:"Carga aguda vs. crónica: la fórmula que predice el riesgo de lesión", excerpt:"Una carga reciente alta en relación con la capacidad acumulada es un predictor sólido de lesión por sobrecarga.", tags:["Control de carga","Prevención"]},
+          fr:{title:"Charge aiguë vs. chronique : la formule qui prédit le risque de blessure", excerpt:"Une charge récente élevée par rapport à la capacité accumulée prédit la blessure de surcharge.", tags:["Gestion de la charge","Prévention"]}},
     author:"Dr. Selênio Campos Filho", role:"Médico do Esporte",
     title:"Carga aguda vs. carga crônica: a fórmula que prediz risco de lesão",
     excerpt:"Carga recente alta em relação à capacidade acumulada é um dos preditores mais robustos de lesão por sobrecarga.",
@@ -81,7 +81,7 @@ const TOPICS = [
     related:["time-loss-padrao-ouro","taxa-incidencia-exposicao"]
   },
   {slug:"doping-tramadol-corticoides", cat:"farmaco", tags:["WADA 2024","Antidoping"],
-    i18n:{en:{title:"Tramadol and corticosteroids: the most common prescribing traps for orthopedists", excerpt:"Many medications commonly prescribed by orthopedists are on the WADA 2024 prohibited list.", tags:["WADA 2024","Anti-Doping"]},
+    i18n:{en:{title:"Tramadol and corticosteroids: the most common prescribing traps for orthopedists", excerpt:"Many medications commonly prescribed by orthopedists are on the WADA 2024 prohibited list.", tags:["WADA 2024","Anti-doping"]},
           es:{title:"Tramadol y corticoides: las trampas de prescripción más comunes", excerpt:"Muchos medicamentos que los ortopedistas prescriben habitualmente están en la lista prohibida de la WADA 2024.", tags:["WADA 2024","Antidopaje"]},
           fr:{title:"Tramadol et corticoïdes : les pièges de prescription les plus fréquents", excerpt:"De nombreux médicaments couramment prescrits par les orthopédistes figurent sur la liste interdite WADA 2024.", tags:["WADA 2024","Antidopage"]}},
     author:"Dr. Selênio Campos Filho", role:"Médico do Esporte",
@@ -103,7 +103,7 @@ const TOPICS = [
     related:["tempos-deteccao-substancias","suplementacao-evidencia"]
   },
   {slug:"tempos-deteccao-substancias", cat:"farmaco", tags:["Antidoping","Farmacocinética"],
-    i18n:{en:{title:"How long is each substance detectable? Quick reference table", excerpt:"Detection windows every athlete's physician should know by heart.", tags:["Anti-Doping","Pharmacokinetics"]},
+    i18n:{en:{title:"How long is each substance detectable? Quick reference table", excerpt:"Detection windows every athlete's physician should know by heart.", tags:["Anti-doping","Pharmacokinetics"]},
           es:{title:"¿Cuánto tiempo es detectable cada sustancia?", excerpt:"Tiempos de detección que todo médico de atletas debería conocer de memoria.", tags:["Antidopaje","Farmacocinética"]},
           fr:{title:"Combien de temps chaque substance reste-t-elle détectable ?", excerpt:"Des fenêtres de détection à connaître par cœur.", tags:["Antidopage","Pharmacocinétique"]}},
     author:"Dra. Camila Roriz", role:"Médica do Esporte",
@@ -119,10 +119,10 @@ const TOPICS = [
     replies_data:[{who:"Dr. Selênio Campos Filho", role:"Autor", when:"há 4 dias", likes:9, text:"Ótima referência. Sempre oriento a checar cosméticos e pomadas de uso doméstico antes de competições."}],
     related:["doping-tramadol-corticoides"]
   },
-  {slug:"suplementacao-evidencia", cat:"nutro", tags:["Nutrição Esportiva","ISSN/ACSM"],
-    i18n:{en:{title:"Creatine, whey and HMB post-injury: what the evidence supports", excerpt:"A practical summary of ISSN, ACSM, FIFA and IOC recommendations.", tags:["Sports Nutrition","ISSN/ACSM"]},
-          es:{title:"Creatina, whey y HMB tras una lesión", excerpt:"Un resumen práctico de las recomendaciones de la ISSN, ACSM, FIFA y COI.", tags:["Nutrición Deportiva","ISSN/ACSM"]},
-          fr:{title:"Créatine, whey et HMB après une blessure", excerpt:"Un résumé pratique des recommandations de l'ISSN, l'ACSM, la FIFA et le CIO.", tags:["Nutrition Sportive","ISSN/ACSM"]}},
+  {slug:"suplementacao-evidencia", cat:"nutro", tags:["Nutrição esportiva","ISSN/ACSM"],
+    i18n:{en:{title:"Creatine, whey and HMB post-injury: what the evidence supports", excerpt:"A practical summary of ISSN, ACSM, FIFA and IOC recommendations.", tags:["Sports nutrition","ISSN/ACSM"]},
+          es:{title:"Creatina, whey y HMB tras una lesión", excerpt:"Un resumen práctico de las recomendaciones de la ISSN, ACSM, FIFA y COI.", tags:["Nutrición deportiva","ISSN/ACSM"]},
+          fr:{title:"Créatine, whey et HMB après une blessure", excerpt:"Un résumé pratique des recommandations de l'ISSN, l'ACSM, la FIFA et le CIO.", tags:["Nutrition sportive","ISSN/ACSM"]}},
     author:"Dr. Selênio Campos Filho", role:"Médico do Esporte",
     title:"Creatina, whey e HMB pós-lesão: o que a evidência realmente sustenta",
     excerpt:"Nem todo suplemento tem o mesmo nível de evidência. Resumo prático das recomendações da ISSN, ACSM, FIFA e COI.",
@@ -158,10 +158,10 @@ const TOPICS = [
 ];
 
 const COURSES = [
-  {slug:"medicina-esporte-ortopedista", flagship:true, tag:"Medicina Esportiva · Ortopedia", level:"avancado", img:"assets/img/course-medicina-esporte.jpg",
-    i18n:{en:{tag:"Sports Medicine · Orthopedics", title:"Exercise and Sports Medicine and its Importance in Orthopedics", short:"From the IOC 2020 consensus to the cardiac arrest protocol — the sports medicine foundation every orthopedist should master."},
-          es:{tag:"Medicina del Deporte · Ortopedia", title:"Medicina del Ejercicio y del Deporte y su Importancia en la Ortopedia", short:"Del consenso COI 2020 al protocolo de paro cardíaco — la base que todo ortopedista debería dominar."},
-          fr:{tag:"Médecine du Sport · Orthopédie", title:"Médecine de l'Exercice et du Sport et son Importance en Orthopédie", short:"Du consensus CIO 2020 au protocole d'arrêt cardiaque — les bases à maîtriser."}},
+  {slug:"medicina-esporte-ortopedista", learn:['learn1','learn2','learn3','learn4','learn5'], flagship:true, tag:"Medicina esportiva · Ortopedia", level:"avancado", img:"assets/img/course-medicina-esporte.jpg",
+    i18n:{en:{tag:"Sports medicine · Orthopedics", title:"Exercise and Sports Medicine and its Importance in Orthopedics", short:"From the IOC 2020 consensus to the cardiac arrest protocol — the sports medicine foundation every orthopedist should master."},
+          es:{tag:"Medicina del deporte · Ortopedia", title:"Medicina del Ejercicio y del Deporte y su Importancia en la Ortopedia", short:"Del consenso COI 2020 al protocolo de paro cardíaco — la base que todo ortopedista debería dominar."},
+          fr:{tag:"Médecine du sport · Orthopédie", title:"Médecine de l'Exercice et du Sport et son Importance en Orthopédie", short:"Du consensus CIO 2020 au protocole d'arrêt cardiaque — les bases à maîtriser."}},
     title:"Medicina do Exercício e do Esporte e sua Importância na Ortopedia",
     short:"Do consenso IOC 2020 ao protocolo de PCR em campo — a base de medicina esportiva que todo ortopedista deveria dominar.",
     priceNum:597, price:"R$ 597,00", hours:"9", lessons:"31",
@@ -178,10 +178,10 @@ const COURSES = [
       {title:"Módulo 9 · PCR em atletas", lessons:[{n:"Reconhecimento e causas em jovens", d:"7:40"},{n:"A jogada ensaiada da FIFA", d:"9:15"},{n:"Simulação de desfibrilação precoce", d:"12:00"}]},
     ],
   },
-  {slug:"farmacologia-antidoping", tag:"Farmacologia Antidoping", level:"intermediario", img:"assets/img/course-farmacologia.jpg",
-    i18n:{en:{tag:"Anti-Doping Pharmacology", title:"Anti-Doping Pharmacology for Orthopedists", short:"Prescribe safely: WADA list, detection windows and permitted alternatives."},
-          es:{tag:"Farmacología Antidopaje", title:"Farmacología Antidopaje para Ortopedistas", short:"Prescribe con seguridad: lista WADA, tiempos de detección y alternativas permitidas."},
-          fr:{tag:"Pharmacologie Antidopage", title:"Pharmacologie Antidopage pour les Orthopédistes", short:"Prescrivez en toute sécurité : liste WADA, fenêtres de détection et alternatives autorisées."}},
+  {slug:"farmacologia-antidoping", tag:"Farmacologia antidoping", level:"intermediario", img:"assets/img/course-farmacologia.jpg",
+    i18n:{en:{tag:"Anti-doping pharmacology", title:"Anti-Doping Pharmacology for Orthopedists", short:"Prescribe safely: WADA list, detection windows and permitted alternatives."},
+          es:{tag:"Farmacología antidopaje", title:"Farmacología Antidopaje para Ortopedistas", short:"Prescribe con seguridad: lista WADA, tiempos de detección y alternativas permitidas."},
+          fr:{tag:"Pharmacologie antidopage", title:"Pharmacologie Antidopage pour les Orthopédistes", short:"Prescrivez en toute sécurité : liste WADA, fenêtres de détection et alternatives autorisées."}},
     title:"Farmacologia Antidoping para Ortopedistas", short:"Prescreva com segurança: lista WADA, tempos de detecção e alternativas permitidas para as queixas mais comuns.",
     priceNum:349, price:"R$ 349,00", hours:"4", lessons:"14",
     video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
@@ -190,10 +190,10 @@ const COURSES = [
       {title:"Módulo 2 · Documentação e conformidade", lessons:[{n:"Comunicação com o atleta", d:"5:20"},{n:"Registro de prescrição", d:"4:50"}]},
     ]
   },
-  {slug:"controle-de-carga-prevencao", tag:"Medicina Esportiva", level:"iniciante", img:"assets/img/course-controle-carga.jpg",
-    i18n:{en:{tag:"Sports Medicine", title:"Load Management and Overuse Injury Prevention", short:"Acute load, chronic load and incidence rate: quantitative tools to prevent injuries."},
-          es:{tag:"Medicina del Deporte", title:"Control de Carga y Prevención de Lesiones por Sobrecarga", short:"Carga aguda, crónica y tasa de incidencia: herramientas cuantitativas para prevenir lesiones."},
-          fr:{tag:"Médecine du Sport", title:"Gestion de la Charge et Prévention des Blessures", short:"Charge aiguë, chronique et taux d'incidence : des outils quantitatifs pour prévenir les blessures."}},
+  {slug:"controle-de-carga-prevencao", tag:"Medicina esportiva", level:"iniciante", img:"assets/img/course-controle-carga.jpg",
+    i18n:{en:{tag:"Sports medicine", title:"Load Management and Overuse Injury Prevention", short:"Acute load, chronic load and incidence rate: quantitative tools to prevent injuries."},
+          es:{tag:"Medicina del deporte", title:"Control de Carga y Prevención de Lesiones por Sobrecarga", short:"Carga aguda, crónica y tasa de incidencia: herramientas cuantitativas para prevenir lesiones."},
+          fr:{tag:"Médecine du sport", title:"Gestion de la Charge et Prévention des Blessures", short:"Charge aiguë, chronique et taux d'incidence : des outils quantitatifs pour prévenir les blessures."}},
     title:"Controle de Carga e Prevenção de Lesões por Sobrecarga", short:"Carga aguda, carga crônica e taxa de incidência: as ferramentas quantitativas para prevenir lesões antes que aconteçam.",
     priceNum:397, price:"R$ 397,00", hours:"5", lessons:"16",
     video:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
@@ -205,26 +205,26 @@ const COURSES = [
 ];
 
 const FREE = [
-  {tag:"Medicina Esportiva", title:"Introdução ao Consenso IOC 2020", desc:"Panorama das definições padronizadas de lesão e doença. Inclui videoaula.",
+  {tag:"Medicina esportiva", title:"Introdução ao Consenso IOC 2020", desc:"Panorama das definições padronizadas de lesão e doença. Inclui videoaula.",
    kinds:["video","pdf"], minutes:35, img:"assets/img/free-consenso-ioc.jpg", course:"medicina-esporte-ortopedista",
-   i18n:{en:{tag:"Sports Medicine", title:"Introduction to the IOC 2020 Consensus", desc:"An overview of standardized injury and illness definitions. Includes video lesson."},
-         es:{tag:"Medicina del Deporte", title:"Introducción al Consenso COI 2020", desc:"Panorama de las definiciones estandarizadas de lesión y enfermedad. Incluye videoclase."},
-         fr:{tag:"Médecine du Sport", title:"Introduction au Consensus CIO 2020", desc:"Un panorama des définitions standardisées de blessure et de maladie. Inclut une vidéo."}}},
+   i18n:{en:{tag:"Sports medicine", title:"Introduction to the IOC 2020 Consensus", desc:"An overview of standardized injury and illness definitions. Includes video lesson."},
+         es:{tag:"Medicina del deporte", title:"Introducción al Consenso COI 2020", desc:"Panorama de las definiciones estandarizadas de lesión y enfermedad. Incluye videoclase."},
+         fr:{tag:"Médecine du sport", title:"Introduction au Consensus CIO 2020", desc:"Un panorama des définitions standardisées de blessure et de maladie. Inclut une vidéo."}}},
   {tag:"Ortopedia", title:"Time-Loss: Classificando Gravidade na Prática", desc:"Como aplicar a classificação de 0–7, 8–28 e >28 dias no seu prontuário.",
    kinds:["video","pdf"], minutes:40, img:"assets/img/free-time-loss.jpg", course:"medicina-esporte-ortopedista",
    i18n:{en:{tag:"Orthopedics", title:"Time-loss: Classifying Severity in Practice", desc:"How to apply the 0–7, 8–28 and >28 day classification in your records."},
          es:{tag:"Ortopedia", title:"Time-Loss: Clasificando la Gravedad en la Práctica", desc:"Cómo aplicar la clasificación de 0–7, 8–28 y >28 días en tu historial."},
          fr:{tag:"Orthopédie", title:"Time-loss : Classer la Gravité en Pratique", desc:"Comment appliquer la classification 0–7, 8–28 et >28 jours dans votre dossier."}}},
-  {tag:"Cardiologia Esportiva", title:"Reconhecendo PCR em Atletas Jovens", desc:"Sinais de alerta, principais causas e a janela crítica dos primeiros minutos.",
+  {tag:"Cardiologia esportiva", title:"Reconhecendo PCR em Atletas Jovens", desc:"Sinais de alerta, principais causas e a janela crítica dos primeiros minutos.",
    kinds:["video","quiz"], minutes:30, img:"assets/img/free-pcr.jpg", course:"medicina-esporte-ortopedista",
-   i18n:{en:{tag:"Sports Cardiology", title:"Recognizing Cardiac Arrest in Young Athletes", desc:"Warning signs, leading causes, and the critical first minutes."},
-         es:{tag:"Cardiología del Deporte", title:"Reconociendo el Paro Cardíaco en Atletas Jóvenes", desc:"Señales de alerta, causas principales y la ventana crítica de los primeros minutos."},
-         fr:{tag:"Cardiologie du Sport", title:"Reconnaître l'Arrêt Cardiaque chez les Jeunes Athlètes", desc:"Signes d'alerte, causes principales et la fenêtre critique des premières minutes."}}},
-  {tag:"Farmacologia Antidoping", title:"Lista WADA 2024: O Básico para o Consultório", desc:"Substâncias comumente prescritas por ortopedistas que estão na lista proibida.",
+   i18n:{en:{tag:"Sports cardiology", title:"Recognizing Cardiac Arrest in Young Athletes", desc:"Warning signs, leading causes, and the critical first minutes."},
+         es:{tag:"Cardiología del deporte", title:"Reconociendo el Paro Cardíaco en Atletas Jóvenes", desc:"Señales de alerta, causas principales y la ventana crítica de los primeros minutos."},
+         fr:{tag:"Cardiologie du sport", title:"Reconnaître l'Arrêt Cardiaque chez les Jeunes Athlètes", desc:"Signes d'alerte, causes principales et la fenêtre critique des premières minutes."}}},
+  {tag:"Farmacologia antidoping", title:"Lista WADA 2024: O Básico para o Consultório", desc:"Substâncias comumente prescritas por ortopedistas que estão na lista proibida.",
    kinds:["video","pdf"], minutes:25, img:"assets/img/free-wada.jpg", course:"farmacologia-antidoping",
-   i18n:{en:{tag:"Anti-Doping Pharmacology", title:"WADA 2024 List: The Basics for Your Office", desc:"Substances commonly prescribed by orthopedists that are on the prohibited list."},
-         es:{tag:"Farmacología Antidopaje", title:"Lista WADA 2024: Lo Básico para la Consulta", desc:"Sustancias comúnmente prescritas por ortopedistas que están en la lista prohibida."},
-         fr:{tag:"Pharmacologie Antidopage", title:"Liste WADA 2024 : L'Essentiel pour le Cabinet", desc:"Substances couramment prescrites par les orthopédistes qui figurent sur la liste interdite."}}},
+   i18n:{en:{tag:"Anti-doping pharmacology", title:"WADA 2024 List: The Basics for Your Office", desc:"Substances commonly prescribed by orthopedists that are on the prohibited list."},
+         es:{tag:"Farmacología antidopaje", title:"Lista WADA 2024: Lo Básico para la Consulta", desc:"Sustancias comúnmente prescritas por ortopedistas que están en la lista prohibida."},
+         fr:{tag:"Pharmacologie antidopage", title:"Liste WADA 2024 : L'Essentiel pour le Cabinet", desc:"Substances couramment prescrites par les orthopédistes qui figurent sur la liste interdite."}}},
 ];
 
 /* Avaliações da página do curso, por slug: {who, role, stars, when, text}. Só avaliação real, com autorização de

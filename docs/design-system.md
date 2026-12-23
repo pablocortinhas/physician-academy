@@ -1,91 +1,93 @@
-# Physician Academy & Library — Design System (v2)
+# Physician Academy & Library: design system (v3)
 
-Referência visual: as 6 telas em `docs/referencias/`. Todos os valores abaixo estão em `assets/css/styles.css` como variáveis no `:root`. Ao criar algo novo, **use sempre as variáveis**, nunca um valor solto.
-
-> A v1 (verde-clínico, cantos retos, sem sombra) foi substituída. O documento antigo está em `legacy/design-system-v1.md`.
-
----
+Os valores estão no `:root` de `assets/css/styles.css`. Ao criar algo novo, usar sempre as variáveis;
+`testes/visual.test.js` recusa tamanho, espaço, cor, ícone ou estilo solto. As 6 telas em `docs/referencias/` definiram
+a estrutura das páginas; o acabamento delas (cards com sombra, ícones coloridos, pílulas) foi substituído por este documento.
 
 ## 1. Conceito
 
-Plataforma médica moderna e confiável: azul como cor de marca e de ação, fotos reais de medicina esportiva com degradê azul-marinho, cards brancos arredondados com sombra suave e muito respiro. Verde é reservado a **compra, preço e sucesso**. Laranja aparece só no selo **GRATUITO**.
+Página de publicação médica: texto e fotos reais em primeiro plano, fundo branco, linhas finas para separar.
+A hierarquia vem do tamanho da letra e do alinhamento, não de caixa, cor ou ícone. Azul é a marca e a ação; verde é
+dinheiro e sucesso.
 
 ## 2. Cores
 
-| Token | Hex | Uso |
-|---|---|---|
-| `--blue-600` | `#1F63E0` | Cor de ação: botões primários, links, item de menu ativo, títulos de curso |
-| `--blue-700` / `--blue-800` | `#1A51BC` / `#123E86` | Hover; títulos de tópico no fórum; texto sobre `--blue-50` |
-| `--blue-50` / `--blue-100` | `#EDF3FE` / `#DCE8FC` | Fundo de tags, pills e selos informativos |
-| `--navy-900` | `#0B2146` | Degradê dos heros, toast, barra de cookies |
-| `--green-600` | `#18A058` | Preço, "Comprar Agora", "Adicionar ao Carrinho", confirmação |
-| `--green-50` | `#E3F6EC` | Pill secundária (tags verdes), selo "Garantia" |
-| `--orange-500` | `#F08A24` | **Somente** o selo "GRATUITO" |
-| `--star` | `#F5B301` | Estrelas de avaliação |
-| `--text` / `--text-2` / `--text-3` | `#172033` / `#454F63` / `#6B7489` | Texto principal / secundário / metadados |
-| `--bg-soft` / `--bg-muted` | `#F4F6FA` / `#ECF0F6` | Fundo de páginas internas (fórum), faixa de filtros, cards de estatística |
-| `--border` / `--border-strong` | `#E2E6EE` / `#CBD2DE` | Bordas de cards / de inputs e botões claros |
+| Token | Uso |
+|---|---|
+| `--blue-600` / `--blue-700` | Botão principal, link, aba ativa / hover |
+| `--blue-800` / `--navy-900` | Segunda linha do logotipo / degradê sobre foto, aviso, barra de cookies |
+| `--green-600` / `--green-700` | Preço, "Comprar agora", confirmação |
+| `--star` | Estrelas, só com avaliação real |
+| `--warn-*` / `--danger` | Aviso / erro |
+| `--text` / `--text-2` / `--text-3` | Texto principal / secundário / metadado |
+| `--bg-soft` | Item selecionado ou sob o mouse, nota clínica. Nunca fundo de página ou de seção |
+| `--border` / `--border-strong` | Linha e caixa / campo e botão secundário |
 
-**Cores das categorias do fórum** (usadas só no ícone da categoria, em `.cat-<id>`; ativa = cor cheia com ícone branco):
-Medicina Esportiva `#1F63E0` · Ortopedia `#6D4AE0` · Cardiologia `#E0445A` · Farmacologia `#0E8F9E` · Nutrição `#18A058`.
+- Título de curso e de tópico é `--text`, não azul. No máximo **um botão verde** por bloco, e só quando há compra:
+  "Ir para o curso" é navegação, portanto azul.
 
-**Regras**
-- Azul = ação e navegação. Verde = dinheiro e sucesso. Não troque os papéis.
-- No máximo **um botão verde** por card ou bloco.
-- Nunca usar preto puro em texto; usar `--text`.
+## 3. Letra: 8 tamanhos, nenhum outro
 
-## 3. Tipografia
+Fonte Inter; pesos 400 (texto), 500 (rótulo), 600 (título e botão), 700 (só o logotipo).
 
-Fonte única: **Inter** (Google Fonts), pesos 400/500/600/700.
+| Token | Computador | Celular | Uso |
+|---|---|---|---|
+| `--fs-3xl` | 40 | 32 | Título sobre foto |
+| `--fs-2xl` | 32 | 24 | Título de página, preço na página do curso |
+| `--fs-xl` | 24 | 20 | Título de seção e de janela |
+| `--fs-lg` | 20 | 20 | Título de bloco, de curso e de tópico na lista; frase sob o título na foto |
+| `--fs-md` | 16 | 16 | Corpo, campo, botão |
+| `--fs-sm` | 14 | 14 | Rótulo, metadado, botão pequeno |
+| `--fs-xs` | 13 | 13 | Etiqueta e dica |
+| `--fs-2xs` | 12 | 12 | Contador do carrinho e iniciais do avatar pequeno |
 
-| Elemento | Tamanho | Peso |
-|---|---|---|
-| H1 de hero | 44–46px (30–32px no mobile) | 700 |
-| H1 de página interna | 34px | 700 |
-| Título de curso (página do curso) | 37px, cor `--blue-600` | 700 |
-| Título de card | 19–21px | 700 |
-| Título de tópico (lista do fórum) | 19px, cor `--blue-700` | 600 |
-| Corpo | 15–16px | 400 |
-| Metadados | 13–14.5px, `--text-2`/`--text-3` | 400–500 |
-| Preço em card | 21px, `--green-600` | 700 |
+Só a primeira palavra leva maiúscula ("Criar tópico", não "Criar Tópico"), salvo nome próprio e título de curso.
+Sem texto todo em maiúsculas. Preço, duração e progresso com `tabular-nums`.
 
-## 4. Forma, sombra e espaçamento
+## 4. Espaço e forma
 
-- Raio: `--radius-sm` 6px (selos), 8px (botões, inputs, imagens dentro de cards), `--radius-lg` 14px (cards). Pills e avatares são redondos.
-- Sombra: `--shadow-sm` em cards comuns, `--shadow` em cards de curso, `--shadow-lg` em dropdowns, modais, card de compra e cards que sobrepõem o hero.
-- Container: 1240px, padding lateral 24px (16px no mobile).
-- Padding interno de card: 18–22px. Gap entre cards: 20–24px.
+- Espaço pela escala `--e-1` a `--e-10`: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
+- Dentro da caixa 20. Entre colunas 32. Entre itens de lista 16 a 20, com linha fina. Do cabeçalho ao conteúdo 32.
+- Conteúdo com 1200 de largura; coluna lateral sempre 300; texto corrido no máximo 72 caracteres.
+- Raio: 4 (botão, campo, etiqueta), 6 (caixa, foto), 8 (janela). Redondo só em avatar, contador e botão de vídeo.
+- Sombra só no que flutua: menu, resultado da busca, janela e aviso.
 
 ## 5. Componentes
 
-| Componente | Classe | Observação |
+| Componente | Classe | Regra |
 |---|---|---|
-| Botão primário | `.btn.btn-primary` | Azul, texto branco |
-| Botão de compra | `.btn.btn-success` | Verde; em `buy-card` usa `.btn-pill` |
-| Botão secundário | `.btn.btn-outline` / `.btn-white` / `.btn-light` | Contorno azul / branco sobre hero / cinza (ações do fórum) |
-| Selo de categoria na foto | `.badge-cat` | Azul, canto superior esquerdo |
-| Selo gratuito | `.badge-free` | Laranja, canto superior direito |
-| Tag | `.tag`, `.pill`, `.pill-green` | Fundo claro, texto escuro da mesma cor |
-| Hero | `.hero` + variante (`.home-hero`, `.academy-hero`, `.free-hero`, `.page-hero`) | Foto + degradê `--navy-900` da esquerda para a direita (centralizado no catálogo) |
-| Abas | `.tabs` | Sublinhado azul de 3px na aba ativa |
-| Card de curso | `.course-card` | Foto 16:10, selo de categoria, instrutor, estrelas (só com avaliação real), horas + preço verde. No hover (desktop), "Ver Detalhes" vira "Adicionar ao Carrinho" |
+| Botão | `.btn` + `-primary`, `-success`, `-outline`, `-white`, `-light` | Um tamanho (44). `.btn-sm` (36; 44 no celular) só dentro de lista ou formulário secundário |
+| Título de página | `.page-title` + `.page-sub` | Igual em todas as telas internas, com `.crumbs` acima |
+| Foto com título | `.hero` | Home, catálogo e conteúdo gratuito; texto à esquerda, na margem do conteúdo |
+| Lista com linhas | `.line-list` / `.line-item`, `.topic-row`, `.mod` | Primeira escolha para conjunto de itens |
+| Caixa | `.card.card-pad`, `.aside-box` | Só formulário e chamada lateral. Nunca caixa dentro de caixa |
+| Etiqueta / categoria | `.tag` / `.cat` | Contorno fino / texto simples acima do título |
+| Pessoa | `.who-line`, `.author-block`, `.instr-big`, `.instr-mini` | Foto, nome e função; avatar em 24, 40 ou 80 |
+| Abas | `.tabs`, `.ud-tabs` | Sublinhado azul de 2 |
+
+**Ícones:** só busca, carrinho, sino, menu, fechar, play, cadeado e as setas de abrir, de seletor e de caminho da
+página. Botão com texto não leva ícone; rede social, categoria, benefício e número são escritos.
+
+**Não usar:** grade de cartões iguais com ícone, título e frase; ilustração genérica; degradê fora de foto; seta em
+link; pílula colorida; metadados unidos por ponto médio.
 
 ## 6. Cabeçalho e rodapé
 
-- Cabeçalho branco fixo, 76px: logo → menu (Home, Physician Library, Physician Academy, Conteúdo Gratuito) → busca, carrinho, notificações e avatar.
-- Item ativo: texto azul + sublinhado azul de 3px encostado na borda inferior.
-- Abaixo de 1020px o menu vira painel vertical (botão ☰), com a busca no topo.
-- Rodapé: colunas de links + ícones sociais azuis à direita, copyright centralizado.
+- Cabeçalho branco fixo de 64: logotipo, menu, busca, carrinho, avisos e conta. Item ativo com sublinhado azul de 2.
+- Abaixo de 1020 o menu vira painel vertical, com a busca no topo.
+- Rodapé em 4 colunas de texto, com linha fina acima; redes sociais na coluna de contato.
 
 ## 7. Idiomas
 
-Toda string de interface passa por `T('chave')` e existe nas 4 línguas (pt, en, es, fr): as chaves originais em `assets/js/i18n.js` e as da v2 em `assets/js/i18n-v2.js`. Conteúdo gerado por usuários (tópicos, respostas, avaliações) fica no idioma original.
+Todo texto de interface passa por `T('chave')` e existe nas 4 línguas: chaves originais em `assets/js/i18n.js` e as
+demais em `assets/js/i18n-v2.js`. O que o usuário escreve fica no idioma original.
 
 ## 8. Checklist para uma tela nova
 
-- [ ] Só variáveis do `:root`, nenhum hex novo?
+- [ ] `node --test "testes/*.test.js"` passa?
+- [ ] Título, margem e coluna lateral iguais aos das outras telas?
 - [ ] Botão principal azul; verde só para compra ou sucesso?
-- [ ] Cards com `--radius-lg` e sombra do sistema?
+- [ ] Dá para tirar uma caixa, um ícone ou uma cor sem perder informação? Tirar.
 - [ ] Todo texto no dicionário, nas 4 línguas?
 - [ ] Nenhum depoimento, nota ou número inventado? Sem dado real, o elemento não aparece.
-- [ ] Testado em 390px (mobile) e 1440px (desktop)?
+- [ ] Nada cortado em 360, 390, 720, 1366 e 1920?

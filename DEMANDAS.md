@@ -25,6 +25,10 @@ dado de aluno aqui.
 - [ ] Vídeos das aulas (os 3 cursos usam o mesmo vídeo de amostra).
 - [ ] Vídeos, PDFs e quizzes do conteúdo gratuito (hoje todo item abre o vídeo de amostra).
 - [ ] Avaliações reais, com autorização de quem escreveu.
+- [ ] "O que você vai aprender" dos cursos de Antidoping e de Controle de Carga (a lista atual é do curso de Medicina do
+  Esporte e saiu dos outros dois).
+- [ ] **Fotos reais** do Dr. Selênio em atendimento, aula e campo. As capas dos cursos e de alguns conteúdos gratuitos são
+  imagens genéricas, e são o que ainda deixa o site com aparência artificial.
 
 ## Ajustes do site
 

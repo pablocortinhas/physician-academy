@@ -12,11 +12,11 @@ Physician Academy & Library: site de medicina do esporte para médicos e profiss
 
 - Telas: uma `function render<Tela>()` por tela em `assets/js/views.js`; eventos e rotas (`#/...`) em `assets/js/app.js`; todo o visual em `assets/css/styles.css`, tokens no `:root`.
 - Design: skill `.claude/skills/physician-design/SKILL.md` e `docs/design-system.md` (seção 8 = checklist). Referências medidas: as 6 telas em `docs/referencias/`.
-- Tokens: `--blue-*` (ação), `--navy-900` (degradê dos heros), `--green-*` (só compra/preço/sucesso), `--orange-500` (só selo GRATUITO), `--text*`, `--bg-soft`, `--bg-muted`, `--border*`, `--radius-sm`, `--radius-lg`, `--shadow-sm`, `--shadow`, `--shadow-lg`.
-- Componentes: `.btn` + variantes, `.badge-cat`, `.badge-free`, `.tag`, `.pill`, `.hero` + variantes, `.tabs`, `.course-card`.
+- Tokens no `:root`: letra `--fs-*` (8 tamanhos), espaço `--e-1` a `--e-10`, `--blue-*` (ação), `--navy-900` (degradê sobre foto), `--green-*` (só preço, compra e sucesso), `--star`, `--warn-*`, `--danger`, `--text*`, `--bg-soft`, `--border*`, `--radius-sm`, `--radius`, `--radius-lg`, `--shadow-float`. `node --test "testes/*.test.js"` recusa valor solto.
+- Componentes: tabela na seção 5 do `docs/design-system.md` (`.btn` + variantes, `.page-title`, `.hero`, `.line-list`, `.topic-row`, `.course-card`, `.aside-box`, `.card`, `.tag`, `.cat`, `.who-line`, `.tabs`).
 - Texto de tela: `T('chave')`, chave nas 4 línguas em `assets/js/i18n-v2.js` (novas) ou `i18n.js`. Ícones: `icon(nome, tamanho)`. Conteúdo de usuário sempre por `esc()`.
 - Telas irmãs: Library e tópico; Academy e página do curso; Meus cursos e certificado; login e criação de conta; Termos e Privacidade. Cabeçalho e rodapé iguais em todas.
-- Conferir: `node --check` nos JS alterados; mudança em CSS/JS aumenta o `?v=` de todos os links do `index.html`; larguras 390 e 1440 px (menu vira painel abaixo de 1020 px). Não há tema escuro.
+- Conferir: `node --check` nos JS alterados; mudança em CSS/JS aumenta o `?v=` de todos os links do `index.html`; larguras 360, 390, 720, 1366 e 1920 px (menu vira painel abaixo de 1020 px). Não há tema escuro.
 - Armadilhas: ação que só aparece no hover (ex.: "Ver Detalhes" que vira "Adicionar ao Carrinho" no `.course-card`) precisa existir no celular; no máximo um botão verde por bloco; cores das categorias do fórum só em `.cat-<id>`.
 - Site no ar é o `main` (publica sozinho); redesign de várias telas em branch própria.
 
