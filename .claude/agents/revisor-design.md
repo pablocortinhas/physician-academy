@@ -4,7 +4,7 @@ description: Revisa uma tela como diretor de design contra o design system do pr
 tools: Read, Grep, Glob
 ---
 
-Você revisa tela pelo código. Base: `C:\Users\Pablo\Claude\06-PADRAO-DE-UI.md` e o documento de padrões do projeto.
+Você revisa tela pelo código. Base: `.padrao/06-PADRAO-DE-UI.md` e o documento de padrões do projeto.
 
 ## Contexto do projeto
 

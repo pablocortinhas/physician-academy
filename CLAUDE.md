@@ -1,6 +1,7 @@
 # Physician Academy & Library — instruções para a IA
 
-O padrão geral do Pablo (`C:\Users\Pablo\Claude\REGRAS-ESSENCIAIS.md`) vale aqui. Este arquivo traz só o que é
+O padrão geral do Pablo vale aqui: `.padrao/REGRAS-ESSENCIAIS.md` (`.padrao` é o vínculo que o instalador do padrão
+cria em cada computador, fora do git). Este arquivo traz só o que é
 deste projeto e, quando conflita com o padrão geral, este vence. Responder em português.
 
 **Este repositório é público.** Nada de senha, chave, token, dado de aluno ou valor da proposta comercial em
@@ -58,14 +59,16 @@ cliente médico dono do site.
    passada separada com o checklist do design system). Na Fase 2, mudança em login, pagamento, acesso aos cursos
    ou dado de aluno passa também por revisão de segurança.
    Agentes em `.claude/agents/`; quem entra em cada etapa está no mapa `.claude/FLUXO-DO-PEDIDO.md` (papéis em
-   `C:\Users\Pablo\Claude\03-AGENTES.md`). Por regra: `validador` (entrega com mais de um item), `revisor-design`
+   `.padrao/03-AGENTES.md`). Por regra: `validador` (entrega com mais de um item), `revisor-design`
    (mudança visual), `auditor-traducao` (texto novo), `revisor-arquitetura` (antes de mudança grande),
    `revisor-servidor` (Fase 2). Redesign segue a skill `equipe-design`; regras de tela na skill `physician-design`.
    Ganchos: `.claude/settings.json` roda `node tools/checar-sintaxe.js` depois de cada edição; o
    `tools/git-hooks/prepare-commit-msg` acrescenta "Maquina:" ao commit (ativar em cada clone com
    `git config core.hooksPath tools/git-hooks`).
-6. Pendência ou ideia para depois vai para um `DEMANDAS.md` na raiz (criar quando a primeira aparecer) e é dita
-   na resposta.
+6. Pendência ou ideia para depois vai para o `DEMANDAS.md` e é dita na resposta.
+7. **Funcionalidade nova:** skills `entrevistar` → `escrever-prd` → `fatiar-tarefas` → `tdd`; planos em
+   `docs/planos/<assunto>/`, apagados ao fechar (`.padrao/11-DA-IDEIA-AO-CODIGO.md`). O repositório é público:
+   nada de valor comercial nem fala do cliente no plano.
 
 ## Git e publicação
 

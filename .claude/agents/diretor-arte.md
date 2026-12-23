@@ -37,7 +37,7 @@ que não será replicado e por quê; o que precisa de decisão do Pablo.
 
 ## Fugir da "cara de IA" (vale em todo redesenho)
 
-O Pablo não aceita tela com aparência de gerada por IA (lista completa em `C:\Users\Pablo\Claude\06-PADRAO-DE-UI.md`).
+O Pablo não aceita tela com aparência de gerada por IA (lista completa em `.padrao/06-PADRAO-DE-UI.md`).
 Antes de propor ou entregar, evite:
 - cantos muito arredondados em tudo (cartão, botão, campo e foto com o mesmo raio); pílula só em seletor/etiqueta;
 - gradiente roxo/azul decorativo, brilho, sombra suave em todo cartão;

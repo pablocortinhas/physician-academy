@@ -1,7 +1,7 @@
 # Do pedido ao ar: o fluxo do Physician Academy & Library
 
 Mapa do caminho que um pedido do Pablo percorre até estar no ar, e de quais agentes entram em cada etapa.
-Modelo geral: `C:\Users\Pablo\Claude\modelos\FLUXO-DO-PEDIDO.md`; exemplo medido: o do MAESTRO. Agente, gancho ou
+Modelo geral: `.padrao/modelos/FLUXO-DO-PEDIDO.md`; exemplo medido: o do MAESTRO. Agente, gancho ou
 etapa nova muda este mapa no mesmo commit.
 
 ## 1. O caminho
@@ -38,10 +38,13 @@ flowchart TD
 | 5 | **Mudança** | `Edit`/`Write`; o gancho roda `node --check` em cada JS editado | `.claude/settings.json`, `tools/checar-sintaxe.js` |
 | 6 | **Testes** | `node --test testes/` (a pasta nasce com o primeiro teste); regra nova de preço, acesso, progresso ou certificado ganha teste (`testador-funcional`) | `testes/` |
 | 7 | **Revisão** | Ver tabela abaixo | `CLAUDE.md`, "Como entregar" |
-| 8 | **Registro** | Decisão nova → `docs/design-system.md`; pendência → `DEMANDAS.md` (criar quando a primeira aparecer) | raiz e `docs/` |
+| 8 | **Registro** | Decisão nova → `docs/design-system.md`; pendência → `DEMANDAS.md` | raiz e `docs/` |
 | 9 | **Publicação** | `?v=` aumentado se mudou CSS/JS; `git pull --no-rebase`, commit (gancho "Maquina:"), push no `main` | `tools/git-hooks/` |
 | 10 | **No ar** | GitHub Pages publica o `main` em ~1 min; o `publicador` confere o `?v=` no ar | `pablocortinhas.github.io/physician-academy` |
 | 11 | **Resposta** | Feito, conferido e como, não conferido, o que ficou no `DEMANDAS.md` | `REGRAS-ESSENCIAIS.md` |
+
+Funcionalidade nova passa antes pelas skills `entrevistar` → `escrever-prd` → `fatiar-tarefas`, e cada fatia segue a
+`tdd` (`.padrao/11-DA-IDEIA-AO-CODIGO.md`). A `aprofundar-modulos` só propõe, quando a arquitetura atrapalha.
 
 ### Agentes e quando entram
 
@@ -64,7 +67,7 @@ flowchart TD
 
 ## 2. Quanto um pedido consome
 
-Medir na raiz do projeto: `python C:\Users\Pablo\Claude\ferramentas\medir_tokens.py`.
+Medir na raiz do projeto: `python .padrao/ferramentas/medir_tokens.py`.
 
 Primeira medida, 16/12/2026 (UTC), 11 pedidos, todos da conversa que montou esta estrutura: mediana de 1,04
 milhão de tokens por pedido (média 1,27 milhão, maior 4,3 milhões), quase tudo releitura de contexto; mediana de
@@ -72,6 +75,6 @@ milhão de tokens por pedido (média 1,27 milhão, maior 4,3 milhões), quase tu
 
 ## 3. Gastar menos e acertar mais
 
-As regras estão no modelo geral (`C:\Users\Pablo\Claude\modelos\FLUXO-DO-PEDIDO.md`, seções 3 e 4). As que mais
+As regras estão no modelo geral (`.padrao/modelos/FLUXO-DO-PEDIDO.md`, seções 3 e 4). As que mais
 pesam aqui: uma conversa por assunto; arquivo grande (`views.js`, `app.js`, `styles.css`) lido por trecho; dizer a
 tela e a parte exatas e o que fica igual; equipe de design inteira só em redesign, não em ajuste de um item.

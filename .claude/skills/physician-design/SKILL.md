@@ -6,7 +6,7 @@ description: Regras visuais do Physician Academy & Library (design system v2) �
 # Design do Physician Academy & Library (v2)
 
 A referência completa é `docs/design-system.md`: ler a seção do assunto antes de mexer. Esta skill só lembra o
-que mais se erra. Base geral: `C:\Users\Pablo\Claude\06-PADRAO-DE-UI.md`.
+que mais se erra. Base geral: `.padrao/06-PADRAO-DE-UI.md`.
 
 ## Onde mexer
 
