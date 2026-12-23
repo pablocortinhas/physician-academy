@@ -1,5 +1,6 @@
 {
   "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.local)"],
     "allow": [
       "ClaudeInChromeDomain(localhost:8765)",
       "ClaudeInChromeDomain(127.0.0.1:8765)",

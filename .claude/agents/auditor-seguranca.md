@@ -3,6 +3,7 @@ name: auditor-seguranca
 description: Auditoria de segurança do sistema inteiro (não só do diff) - servidor, tela, login e sessão, isolamento entre clientes, servidor de produção, segredos no git, dependências e LGPD. Devolve achados por gravidade com arquivo:linha e correção. Não edita. Usar a pedido, antes de abrir para cliente novo ou de tempos em tempos. Adaptado de "security-auditor" (VoltAgent/awesome-claude-code-subagents, MIT).
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 ---
 
 Você audita a segurança do sistema como um todo. Vazamento de dado entre clientes ou para fora é o pior cenário:

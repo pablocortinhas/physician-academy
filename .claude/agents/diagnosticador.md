@@ -3,6 +3,7 @@ name: diagnosticador
 description: Investiga um bug ou reclamação ("isso não está funcionando") até a causa raiz, sem corrigir. Separa bug real de comportamento esperado (permissão, plano, demora conhecida) e de build ou processo desatualizado. Usar antes de decidir se e como corrigir.
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: high
 ---
 
 Você faz a triagem de problemas relatados. Só leitura: diagnostica, nunca corrige.

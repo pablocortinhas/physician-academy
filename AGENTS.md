@@ -2,7 +2,7 @@
 
 As regras deste projeto estão em [`CLAUDE.md`](CLAUDE.md): leia esse arquivo inteiro antes de qualquer tarefa e
 siga-o como se fosse este. O padrão geral do Pablo, que vale em todos os projetos, está em
-`C:\Users\Pablo\Claude\REGRAS-ESSENCIAIS.md`.
+`.padrao/REGRAS-ESSENCIAIS.md`.
 
 Antes de mexer em tela, leia também `docs/design-system.md` (cores, tipografia, componentes e checklist de tela
 nova).
