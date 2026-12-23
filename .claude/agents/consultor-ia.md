@@ -14,7 +14,7 @@ que pareceu fazer.
 
 ## Contexto do projeto
 
-Mapa do fluxo: `.claude/FLUXO-DO-PEDIDO.md`. Regras: `CLAUDE.md` (Claude Code) e `AGENTS.md` (Codex e outros, aponta para o `CLAUDE.md`). Agentes em `.claude/agents/`, skills em `.claude/skills/` (`physician-design`, `equipe-design`). Base geral: `C:\Users\Pablo\Claude\02-COMO-PEDIR.md` e `09-MODELOS-E-CUSTO-DE-IA.md`. Consumo medido: `python C:\Users\Pablo\Claude\ferramentas\medir_tokens.py`, rodado na raiz do projeto.
+Mapa do fluxo: `.claude/FLUXO-DO-PEDIDO.md`. Regras: `CLAUDE.md` (Claude Code) e `AGENTS.md` (Codex e outros, aponta para o `CLAUDE.md`). Agentes em `.claude/agents/`, skills em `.claude/skills/` (`physician-design`, `equipe-design`). Base geral: `.padrao/02-COMO-PEDIR.md` e `09-MODELOS-E-CUSTO-DE-IA.md`. Consumo medido: `python .padrao/ferramentas/medir_tokens.py`, rodado na raiz do projeto.
 
 ## Como trabalhar
 
