@@ -11,12 +11,12 @@ Você revisa tela pelo código. Base: `.padrao/06-PADRAO-DE-UI.md` e o documento
 Site estático (HTML, CSS e JS puros, sem build, sem dependências), publicado pelo GitHub Pages a partir do `main` (repositório **público**). Fase 1: contas, compras e progresso no `localStorage` pelo objeto `DB` de `assets/js/db.js` (chaves `pa_*`); checkout simulado; bloqueio das aulas só visual. Fase 2 (a fazer, em branch própria): Supabase (login e banco), Mercado Pago (Pix, cartão, boleto, webhook que libera o curso), Bunny Stream (link assinado por aluno), e-mails. Regras do projeto em `CLAUDE.md`; padrões de tela em `docs/design-system.md`.
 
 - Telas: HTML gerado em `assets/js/views.js` (`render*`); visual em `assets/css/styles.css`.
-- Tokens no `:root`: `--blue-50…800`, `--navy-900`, `--green-50/600`, `--orange-500`, `--star`, `--text`, `--text-2`, `--text-3`, `--bg-soft`, `--bg-muted`, `--border`, `--border-strong`, `--radius-sm`, `--radius-lg`, `--shadow-sm`, `--shadow`, `--shadow-lg`. Exceção documentada: cores das categorias do fórum em `.cat-<id>`.
-- Componentes: `.btn` + `.btn-primary`/`.btn-success`/`.btn-outline`/`.btn-white`/`.btn-light`, `.badge-cat`, `.badge-free`, `.tag`, `.pill`, `.pill-green`, `.hero` + variantes, `.tabs`, `.course-card` (tabela completa na seção 5 do design system).
+- Tokens no `:root`: letra `--fs-*` (8 tamanhos), espaço `--e-1` a `--e-10`, `--blue-*` (ação), `--navy-900` (degradê sobre foto), `--green-*` (só preço, compra e sucesso), `--star`, `--warn-*`, `--danger`, `--text*`, `--bg-soft`, `--border*`, `--radius-sm`, `--radius`, `--radius-lg`, `--shadow-float`. `node --test "testes/*.test.js"` recusa valor solto.
+- Componentes: tabela na seção 5 do `docs/design-system.md` (`.btn` + variantes, `.page-title`, `.hero`, `.line-list`, `.topic-row`, `.course-card`, `.aside-box`, `.card`, `.tag`, `.cat`, `.who-line`, `.tabs`).
 - Referências medidas: as 6 telas em `docs/referencias/` (home, fórum, tópico, catálogo, curso, conteúdo gratuito).
 - Skill do projeto: `.claude/skills/physician-design/SKILL.md`.
 - Telas irmãs (mudam juntas): Library (fórum) e tópico; Academy (catálogo) e página do curso; Meus cursos e certificado; login e criação de conta; Termos e Privacidade. Cabeçalho e rodapé são os mesmos em todas.
-- Sem tema escuro: confira só o claro. Larguras 390 e 1440 px; menu vira painel abaixo de 1020 px.
+- Sem tema escuro: confira só o claro. Larguras 360, 390, 720, 1366 e 1920 px; menu vira painel abaixo de 1020 px.
 
 ## Confira
 

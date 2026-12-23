@@ -11,7 +11,7 @@ index.html                 página única (cabeçalho, área das telas, rodapé)
 assets/
   css/styles.css           todo o visual (tokens no :root)
   js/config.js             analytics, provedor de vídeo, contatos
-  js/icons.js              ícones SVG e ilustrações da Home
+  js/icons.js              ícones SVG
   js/i18n.js               traduções originais (pt, en, es, fr)
   js/i18n-v2.js            traduções da v2 (layout novo, login, carrinho, admin)
   js/data.js               conteúdo: instrutor, categorias, tópicos, cursos, avaliações
@@ -20,7 +20,7 @@ assets/
   js/app.js                rotas, login obrigatório, carrinho, checkout, eventos
   img/                     fotos (extraídas da apresentação do curso) e logo
 docs/
-  design-system.md         cores, tipografia e componentes (v2)
+  design-system.md         cores, tipografia e componentes (v3)
   referencias/             as 6 telas que definiram o design
 materiais/                 apresentação original do curso (.pptx)
 legacy/                    versão antiga em arquivo único (só consulta)

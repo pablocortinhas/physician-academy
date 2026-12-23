@@ -9,23 +9,49 @@ const PUBLIC_ROUTES = ['terms','privacy'];
 /* ============================================================
    UTILITÁRIOS DE INTERFACE
    ============================================================ */
+/* Quem pede menos movimento no sistema não recebe rolagem animada. */
+const ROLAGEM = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 let toastTimer = null;
 function toast(msg){
   const el = $('toast');
-  el.innerHTML = `${icon('checkCircle',18)} <span>${msg}</span>`;
+  el.innerHTML = `<span>${msg}</span>`;
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
 }
 const modalBackdrop = $('modalBackdrop');
 const modalBox = $('modalBox');
+let focoAntesDaJanela = null;
 function openModal(html, wide){
+  if(!modalBackdrop.classList.contains('open')) focoAntesDaJanela = seletorDoFoco(document.activeElement);
   modalBox.className = 'modal-box' + (wide ? ' wide' : '');
-  modalBox.innerHTML = `<button class="modal-close" id="modalCloseBtn" aria-label="Fechar">${icon('x',18)}</button>${html}`;
+  modalBox.innerHTML = `<button class="modal-close" id="modalCloseBtn" aria-label="${T('close_word')}">${icon('x',18)}</button>${html}`;
   modalBackdrop.classList.add('open');
+  const titulo = modalBox.querySelector('h3');
+  if(titulo){ titulo.id = 'modalTitulo'; modalBox.setAttribute('aria-labelledby','modalTitulo'); }
   $('modalCloseBtn').addEventListener('click', closeModal);
+  $('modalCloseBtn').focus();
 }
-function closeModal(){ modalBackdrop.classList.remove('open'); modalBox.innerHTML=''; }
+function closeModal(){
+  if(!modalBackdrop.classList.contains('open')) return;
+  modalBackdrop.classList.remove('open'); modalBox.innerHTML='';
+  const el = focoAntesDaJanela && document.querySelector(focoAntesDaJanela);
+  if(el) el.focus({preventScroll:true});
+}
+/* Endereço de um elemento que sobrevive ao HTML ser refeito: id ou o primeiro data-* com valor. */
+function seletorDoFoco(el){
+  if(!el || el===document.body) return null;
+  if(el.id) return '#'+CSS.escape(el.id);
+  const at = [...el.attributes].find(x=>x.name.startsWith('data-') && x.value);
+  return at ? `[${at.name}="${CSS.escape(at.value)}"]` : null;
+}
+/* Tab não sai da janela aberta. */
+modalBox.addEventListener('keydown',(e)=>{
+  if(e.key!=='Tab') return;
+  const itens = [...modalBox.querySelectorAll('button,a[href],input,select,textarea,video')].filter(x=>!x.disabled);
+  const ponta = e.shiftKey ? itens[0] : itens[itens.length-1];
+  if(document.activeElement===ponta){ e.preventDefault(); (e.shiftKey ? itens[itens.length-1] : itens[0]).focus(); }
+});
 modalBackdrop.addEventListener('click', (e)=>{ if(e.target===modalBackdrop) closeModal(); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); closeDropdowns(); } });
 
@@ -43,19 +69,19 @@ function renderUserDropdownContent(){
   if(!user) return '';
   return `<div class="ud-section"><div class="ud-hello">${personAvatar(user.name,42,user.photo)}<div><b>${esc(user.name)}</b>${esc(user.username?'@'+user.username:user.email)}</div></div></div>
     <div class="ud-section ud-links">
-      <a href="#/my-courses">${icon('graduation',18)} ${T('ud_my_courses')}</a>
-      ${user.isAdmin ? `<a href="#/admin">${icon('settings',18)} ${T('ud_admin')}</a>` : ''}
-      <a href="#/contact">${icon('mail',18)} ${T('nav_contact')}</a>
-      <button id="btnLogout">${icon('logout',18)} ${T('ud_logout')}</button>
+      <a href="#/my-courses">${T('ud_my_courses')}</a>
+      ${user.isAdmin ? `<a href="#/admin">${T('ud_admin')}</a>` : ''}
+      <a href="#/contact">${T('nav_contact')}</a>
+      <button id="btnLogout">${T('ud_logout')}</button>
     </div>
     <div class="ud-section"><h5>${T('ud_lang_label')}</h5><div class="ud-lang-list" id="langSwitch">
-      ${[['pt','Português'],['en','English'],['es','Español'],['fr','Français']].map(([k,n])=>`<button data-lang="${k}" class="${LANG===k?'active':''}"><span>${n}</span><span class="check">${icon('check',15)}</span></button>`).join('')}
+      ${[['pt','Português'],['en','English'],['es','Español'],['fr','Français']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" class="${LANG===k?'active':''}"><span>${n}</span></button>`).join('')}
     </div></div>`;
 }
 function renderBellContent(){
   const recent = allTopics().slice(0,4);
   return `<div class="ud-section"><h5>${T('notif_h')}</h5>
-    ${recent.map(t=>`<a class="notif-item" href="#/library/${t.slug}"><b>${esc(L(t,'title'))}</b><span>${esc(t.author)} · ${esc(t.when)}</span></a>`).join('')}
+    ${recent.map(t=>`<a class="notif-item" href="#/library/${t.slug}"><b>${esc(L(t,'title'))}</b><span>${esc(t.author)}, ${esc(t.when)}</span></a>`).join('')}
   </div>`;
 }
 function refreshCartBadge(){
@@ -66,7 +92,7 @@ function refreshCartBadge(){
 function refreshAvatar(){
   const user = DB.currentUser();
   const btn = $('avatarBtn');
-  if(!user){ btn.className='login-btn'; btn.innerHTML = `${icon('user',18)} ${T('ud_tab_login')}`; return; }
+  if(!user){ btn.className='login-btn'; btn.innerHTML = `${T('ud_tab_login')}`; return; }
   btn.className = 'login-btn is-avatar';
   btn.innerHTML = user.photo ? `<img src="${user.photo}" alt="${esc(user.name)}">` : initials(user.name);
   btn.setAttribute('aria-label', user.name);
@@ -76,20 +102,20 @@ function applyChrome(){
   document.body.classList.toggle('auth-mode', !user);
   document.documentElement.lang = LANG==='pt' ? 'pt-BR' : LANG;
   const txt = {navHome:'nav_home', navLibrary:'nav_library', navAcademy:'nav_academy', navFree:'nav_free',
-    footAbout:'foot_about', footTerms:'foot_terms', footPrivacy:'foot_privacy', footLib:'foot_lib', footForum:'foot_forum', footResources:'foot_resources',
-    footAca:'foot_aca', footCourses:'foot_courses', footCerts:'foot_certs', footContact:'foot_contact', footRights:'foot_rights',
+    footAbout:'foot_about', footTerms:'foot_terms', footPrivacy:'foot_privacy', footLib:'foot_lib', footForum:'foot_forum', footResources:'nav_free',
+    footAca:'foot_aca', footCourses:'foot_courses', footCerts:'crumb_my', footContact:'foot_contact', footRights:'foot_rights',
     cookieText:'cookie_text', cookieAccept:'cookie_accept', cookieReject:'cookie_reject'};
   Object.entries(txt).forEach(([id,key])=>{ const el=$(id); if(el) el.textContent = T(key); });
   $('searchInput').placeholder = T('search_ph');
-  $('searchIco').innerHTML = icon('search',19);
+  $('searchIco').innerHTML = icon('search',20);
   $('cartIco').innerHTML = icon('cart',20);
   $('bellIco').innerHTML = icon('bell',20);
   $('bellDot').hidden = !user || localStorage.getItem('pa_bell_seen')===String(allTopics().length);
-  $('navToggle').innerHTML = icon('menu',21);
+  $('navToggle').innerHTML = icon('menu',20);
   $('socialRow').innerHTML = `
-    <a href="${CONTACT.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram',24)}</a>
-    <a href="${CONTACT.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook',24)}</a>
-    <a href="mailto:${CONTACT.email}" aria-label="E-mail">${icon('mail',24)}</a>`;
+    <a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram</a>
+    <a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook</a>
+    <a href="mailto:${CONTACT.email}">E-mail</a>`;
   $('userDropdown').innerHTML = renderUserDropdownContent();
   $('bellDropdown').innerHTML = user ? renderBellContent() : '';
   bindDropdownHandlers();
@@ -122,7 +148,7 @@ $('navToggle').addEventListener('click', (e)=>{
   const nav = $('mainNav'); const open = nav.classList.toggle('open');
   $('searchWrap').classList.toggle('mobile-open', open);
   $('navToggle').setAttribute('aria-expanded', open?'true':'false');
-  $('navToggle').innerHTML = icon(open?'x':'menu',21);
+  $('navToggle').innerHTML = icon(open?'x':'menu',20);
 });
 $('cartBtn').addEventListener('click', (e)=>{ e.stopPropagation(); openCartModal(); });
 
@@ -144,11 +170,11 @@ function renderSearchDropdown(){
   if(q.length < 2){ closeSearchResults(); return; }
   const {topics, courses} = searchAll(q);
   const items = [
-    ...courses.slice(0,3).map(c=>`<a class="sr-item" href="#/academy/${c.slug}"><span class="sr-ico">${icon('graduation',18)}</span><span><b>${esc(L(c,'title'))}</b><span>${T('search_courses')} · ${esc(c.price)}</span></span></a>`),
-    ...topics.slice(0,4).map(t=>`<a class="sr-item" href="#/library/${t.slug}"><span class="sr-ico">${icon('message',18)}</span><span><b>${esc(L(t,'title'))}</b><span>${T('search_topics')} · ${esc(t.author)}</span></span></a>`),
+    ...courses.slice(0,3).map(c=>`<a class="sr-item" href="#/academy/${c.slug}"><span><b>${esc(L(c,'title'))}</b><span>${T('search_courses')}, ${esc(c.price)}</span></span></a>`),
+    ...topics.slice(0,4).map(t=>`<a class="sr-item" href="#/library/${t.slug}"><span><b>${esc(L(t,'title'))}</b><span>${T('search_topics')}, ${esc(t.author)}</span></span></a>`),
   ];
   searchResults.innerHTML = items.length
-    ? items.join('') + `<a class="sr-more" href="#/search/${encodeURIComponent(q)}">${T('search_more')} →</a>`
+    ? items.join('') + `<a class="sr-more" href="#/search/${encodeURIComponent(q)}">${T('search_more')}</a>`
     : `<div class="sr-empty">${T('search_empty')}</div>`;
   searchResults.classList.add('open');
 }
@@ -172,15 +198,15 @@ function openCartModal(){
   const total = items.reduce((a,c)=>a+(c.priceNum||0),0);
   openModal(`<h3>${T('cart_title')}</h3>
     ${items.length ? `
-      <div style="margin-top:14px;">${items.map(c=>`<div class="cart-item">
+      <div class="cart-items">${items.map(c=>`<div class="cart-item">
         <img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt="">
         <div class="ci-info"><b>${esc(L(c,'title'))}</b><span class="muted">${INSTRUCTOR.name}</span></div>
         <span class="ci-price">${esc(c.price)}</span>
-        <button data-rmcart="${c.slug}" aria-label="${T('admin_remove')}">${icon('trash',18)}</button>
+        <button data-rmcart="${c.slug}">${T('admin_remove')}</button>
       </div>`).join('')}</div>
       <div class="cart-total"><span>${T('cart_total')}</span><span>${formatBRL(total)}</span></div>
-      <button class="btn btn-success btn-block btn-lg" id="cartCheckout">${T('cart_checkout')}</button>`
-    : `<p class="modal-sub" style="margin-top:10px;">${T('cart_empty')}</p><a href="#/academy" class="btn btn-primary btn-block" id="cartBrowse">${T('btn_view_courses')}</a>`}`);
+      <button class="btn btn-success btn-block" id="cartCheckout">${T('cart_checkout')}</button>`
+    : `<p class="modal-sub">${T('cart_empty')}</p><a href="#/academy" class="btn btn-primary btn-block" id="cartBrowse">${T('btn_view_courses')}</a>`}`);
   modalBox.querySelectorAll('[data-rmcart]').forEach(b=>b.addEventListener('click',()=>{ DB.removeFromCart(b.getAttribute('data-rmcart')); refreshCartBadge(); openCartModal(); rerender(); }));
   const co = $('cartCheckout'); if(co) co.addEventListener('click',()=>openCheckoutModal(items.map(c=>c.slug)));
   const br = $('cartBrowse'); if(br) br.addEventListener('click', closeModal);
@@ -201,7 +227,7 @@ function openCheckoutModal(slugs){
         <div class="field"><label for="ckCvv">${T('checkout_card_cvv')}</label><input id="ckCvv" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc"></div>
       </div>
       <div id="ckMsg"></div>
-      <button class="btn btn-success btn-block btn-lg" type="submit">${T('checkout_confirm')}</button>
+      <button class="btn btn-success btn-block" type="submit">${T('checkout_confirm')}</button>
     </form>
     <p class="hint">${T('payment_note')}</p>`);
   $('ckNumber').addEventListener('input', e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 '); });
@@ -247,9 +273,9 @@ function openFreeLesson(i){
     <video controls autoplay playsinline src="${getVideoSrc(c)}" poster="${f.img}"></video>
     <div class="mv-body">
       <span class="tag">${T('free_tag')}</span>
-      <h3 style="margin-top:8px;">${esc(L(f,'title'))}</h3>
+      <h3>${esc(L(f,'title'))}</h3>
       <p class="modal-sub">${esc(L(f,'desc'))}</p>
-      <a href="#/academy/${f.course}" class="btn btn-primary" id="freeToCourse">${T('see_full_course')} ${icon('arrowRight',16)}</a>
+      <a href="#/academy/${f.course}" class="btn btn-primary" id="freeToCourse">${T('see_full_course')}</a>
     </div></div>`, true);
   $('freeToCourse').addEventListener('click', closeModal);
 }
@@ -290,17 +316,24 @@ function route(){
   closeDropdowns();
 }
 /* Re-renderiza a página atual sem voltar ao topo (curtidas, filtros, carrinho…). */
-function rerender(){ const y = window.scrollY; route(); window.scrollTo(0,y); }
+function rerender(){
+  const y = window.scrollY, foco = app.contains(document.activeElement) ? seletorDoFoco(document.activeElement) : null;
+  route();
+  const el = foco && app.querySelector(foco); if(el) el.focus({preventScroll:true});
+  window.scrollTo(0,y);
+}
 function navigate(){ route(); window.scrollTo(0,0); }
 
 function updateNavActive(parts){
   document.querySelectorAll('nav.mainnav a').forEach(a=>{
     const r = a.getAttribute('data-route'); const current = '/'+(parts[0]||'');
     a.classList.toggle('active', r===current);
+    if(r===current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   $('mainNav').classList.remove('open');
   $('searchWrap').classList.remove('mobile-open');
-  $('navToggle').innerHTML = icon('menu',21);
+  $('navToggle').innerHTML = icon('menu',20);
+  $('navToggle').setAttribute('aria-expanded','false');
 }
 
 /* ============================================================
@@ -312,7 +345,7 @@ function bindDynamicHandlers(){
 
   /* --- login / cadastro --- */
   on('[data-authtab]','click',(el)=>{
-    document.querySelectorAll('[data-authtab]').forEach(x=>x.classList.toggle('active', x===el));
+    document.querySelectorAll('[data-authtab]').forEach(x=>{ x.classList.toggle('active', x===el); x.setAttribute('aria-pressed', x===el); });
     $('authPane').innerHTML = el.getAttribute('data-authtab')==='login' ? authPaneLogin() : authPaneSignup();
     bindDynamicHandlers();
   });
@@ -342,7 +375,7 @@ function bindDynamicHandlers(){
   });
 
   /* --- rolagem suave para âncoras internas --- */
-  on('[data-scroll]','click',(el,e)=>{ e.preventDefault(); const t=$(el.getAttribute('data-scroll')); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); const ta=t.querySelector('textarea'); if(ta) setTimeout(()=>ta.focus(),400); } });
+  on('[data-scroll]','click',(el,e)=>{ e.preventDefault(); const t=$(el.getAttribute('data-scroll')); if(t){ t.scrollIntoView({behavior:ROLAGEM, block:'start'}); const ta=t.querySelector('textarea'); if(ta) setTimeout(()=>ta.focus(),400); } });
 
   /* --- vídeos do YouTube (página Sobre): a capa vira o player só no clique --- */
   on('[data-yt]','click',(el)=>{
@@ -357,12 +390,11 @@ function bindDynamicHandlers(){
   /* --- fórum: lista --- */
   on('.cat-item','click',(el)=>{ activeCat = el.getAttribute('data-cat'); rerender(); });
   on('[data-libtab]','click',(el)=>{ libTab = el.getAttribute('data-libtab'); rerender(); });
-  const btnNewTopic = $('btnNewTopic');
-  if(btnNewTopic) btnNewTopic.addEventListener('click',()=>{
+  on('[data-newtopic]','click',()=>{
     const panel = $('newTopicPanel');
     panel.innerHTML = panel.innerHTML ? '' : renderNewTopicForm();
     if(!panel.innerHTML) return;
-    panel.scrollIntoView({behavior:'smooth', block:'center'});
+    panel.scrollIntoView({behavior:ROLAGEM, block:'center'});
     $('ntSubmit').addEventListener('click',()=>{
       const titleV = $('ntTitle').value.trim(), bodyV = $('ntBody').value.trim(), catV = $('ntCat').value;
       if(!titleV || !bodyV){ $('ntMsg').innerHTML = `<p class="form-msg">${T('err_fill_fields')}</p>`; return; }
@@ -375,7 +407,7 @@ function bindDynamicHandlers(){
 
   /* --- fórum: tópico --- */
   on('[data-like]','click',(el)=>{ DB.toggleLike(ukey, el.getAttribute('data-like')); rerender(); });
-  on('[data-replyto]','click',(el)=>{ const ta=$('replyText'); if(!ta) return; ta.value = '@'+el.getAttribute('data-replyto')+' '; $('replyForm').scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>ta.focus(),350); });
+  on('[data-replyto]','click',(el)=>{ const ta=$('replyText'); if(!ta) return; ta.value = '@'+el.getAttribute('data-replyto')+' '; $('replyForm').scrollIntoView({behavior:ROLAGEM, block:'center'}); setTimeout(()=>ta.focus(),350); });
   const replySortSel = $('replySort'); if(replySortSel) replySortSel.addEventListener('change',()=>{ replySort = replySortSel.value; rerender(); });
   const btnBookmark = $('btnBookmark'); if(btnBookmark) btnBookmark.addEventListener('click',()=>{ const on=DB.toggleBookmark(ukey, btnBookmark.getAttribute('data-slug')); toast(T(on?'bookmark_on':'bookmark_off')); rerender(); });
   const btnShare = $('btnShare'); if(btnShare) btnShare.addEventListener('click', async ()=>{
@@ -408,19 +440,17 @@ function bindDynamicHandlers(){
   const startPlayer = ()=>{
     if(!access){ toast(T('locked_msg')); const b=$('btnBuyCourse'); if(b) b.focus(); return; }
     playerStarted = true; rerender();
-    const v = $('coursePlayer'); if(v){ v.play().catch(()=>{}); $('lessons').scrollIntoView({behavior:'smooth', block:'center'}); }
+    const v = $('coursePlayer'); if(v){ v.play().catch(()=>{}); $('lessons').scrollIntoView({behavior:ROLAGEM, block:'center'}); }
   };
   const poster = $('videoPoster'); if(poster) poster.addEventListener('click', startPlayer);
   const btnContinue = $('btnContinue'); if(btnContinue) btnContinue.addEventListener('click', startPlayer);
-  on('.lesson-line','click',(el,e)=>{
-    if(e.target.matches('input[type=checkbox]')) return;
+  on('[data-lesson]','click',(el)=>{
     currentLessonKey = el.getAttribute('data-lesson');
     startPlayer();
   });
   on('[data-progress]','change',(el)=>{ DB.toggleLesson(ukey, lastCourseSlug, el.getAttribute('data-progress')); rerender(); });
   const buyBtn = $('btnBuyCourse'); if(buyBtn) buyBtn.addEventListener('click',()=>openCheckoutModal([buyBtn.getAttribute('data-slug')]));
   const certBtn = $('btnCertificate'); if(certBtn) certBtn.addEventListener('click',()=>issueCertificate(certBtn.getAttribute('data-slug')));
-  on('[data-carousel]','click',(el)=>{ const c=el.closest('div').parentElement.parentElement.querySelector('.carousel'); if(c) c.scrollBy({left:Number(el.getAttribute('data-carousel'))*220, behavior:'smooth'}); });
 
   /* --- conteúdo gratuito --- */
   on('[data-free]','click',(el)=>openFreeLesson(Number(el.getAttribute('data-free'))));
@@ -434,7 +464,7 @@ function bindDynamicHandlers(){
     const subject = encodeURIComponent('Contato pelo site — ' + name);
     const body = encodeURIComponent(msg + '\n\n— ' + name + ' <' + email + '>');
     location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
-    $('ctFeedback').innerHTML = `<p class="form-ok">${icon('checkCircle',16)} ${T('contact_opened')}</p>`;
+    $('ctFeedback').innerHTML = `<p class="form-ok">${T('contact_opened')}</p>`;
   });
 
   /* --- admin --- */
@@ -473,7 +503,7 @@ function initCookieBar(){
   $('cookieReject').addEventListener('click',()=>{ localStorage.setItem('pa_cookie_consent','rejected'); bar.classList.remove('show'); });
 }
 
-window.addEventListener('hashchange', ()=>{ if(location.hash.startsWith('#/') || location.hash==='' ) navigate(); });
+window.addEventListener('hashchange', ()=>{ if(location.hash.startsWith('#/') || location.hash==='' ){ closeModal(); navigate(); } });
 window.addEventListener('storage', (e)=>{ if(e.key==='pa_session'){ applyChrome(); route(); } }); // login/logout em outra aba
 applyChrome();
 route();

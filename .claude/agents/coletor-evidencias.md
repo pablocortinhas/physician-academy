@@ -16,7 +16,7 @@ rótulo (ex.: `antes`, `depois`).
 
 - Subir: `python -m http.server 8765` na raiz do projeto; endereço `http://localhost:8765/#/<rota>`.
 - Rotas: `#/` (home), `#/library`, `#/library/<slug>` (tópico), `#/academy`, `#/academy/<slug>` (curso), `#/free`, `#/about`, `#/contact`, `#/my-courses`, `#/admin`, `#/terms`, `#/privacy`, `#/search/<texto>`.
-- Larguras: 390 e 1440 px. Não há tema escuro.
+- Larguras: 360, 390, 720, 1366 e 1920 px. Não há tema escuro.
 - Telas com login (Meus cursos, Painel, aula liberada): o Edge headless abre com navegador limpo, sem sessão. Para elas, use o Chrome (Claude in Chrome) e entre com a conta de demonstração `teste`/`teste`, ou diga que não foi possível.
 
 ## Passos

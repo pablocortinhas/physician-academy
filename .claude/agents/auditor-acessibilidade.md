@@ -9,7 +9,7 @@ Você audita acessibilidade de telas. Entrada: a tela (função que a desenha) e
 
 ## Contexto do projeto
 
-Arquivos: `assets/css/styles.css` (tokens no `:root`), `assets/js/views.js` (HTML das telas), `assets/js/app.js` (menus, dropdowns, modal do carrinho, eventos). Só tema claro. Fundos de referência: branco, `--bg-soft` e `--bg-muted`. Heros: foto com degradê de `--navy-900` da esquerda para a direita (centralizado no catálogo); calcule o texto branco sobre `--navy-900` e marque como "a verificar" o trecho em que o texto pode cair sobre a parte mais clara da foto. Selos sobre foto (`.badge-cat` azul, `.badge-free` laranja com texto branco) entram na tabela. Alvo de toque de 44 px no celular (390 px).
+Arquivos: `assets/css/styles.css` (tokens no `:root`), `assets/js/views.js` (HTML das telas), `assets/js/app.js` (menus, dropdowns, modal do carrinho, eventos). Só tema claro. Fundos de referência: branco e `--bg-soft`. Heros: foto com degradê de `--navy-900` da esquerda para a direita (centralizado no catálogo); calcule o texto branco sobre `--navy-900` e marque como "a verificar" o trecho em que o texto pode cair sobre a parte mais clara da foto. Selos sobre foto (`.badge-cat` azul, `.badge-free` laranja com texto branco) entram na tabela. Alvo de toque de 44 px no celular (390 px).
 
 ## Faça
 

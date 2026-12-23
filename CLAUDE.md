@@ -41,8 +41,8 @@ cliente médico dono do site.
 - Rodar localmente: dois cliques no `index.html`, ou `python -m http.server 8000` e abrir http://localhost:8000.
 - Conta de teste da demonstração: usuário `teste`, senha `teste` (administradora). Só existe no `localStorage`
   do navegador; quando houver login real, nenhuma conta padrão vai para o ar.
-- Testes automáticos: ainda não há. Regra nova de lógica (preço, acesso ao curso, progresso, certificado) ganha
-  teste junto, com `node --test` numa pasta `testes/`.
+- Testes: `node --test "testes/*.test.js"`; `visual.test.js` recusa letra, espaço, cor ou ícone fora do design
+  system. Regra nova de lógica (preço, acesso ao curso, progresso, certificado) ganha teste junto, na mesma pasta.
 
 ## Como entregar
 
