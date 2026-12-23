@@ -229,6 +229,10 @@ nav.mainnav a.active{color:var(--text);border-bottom-color:var(--blue-600);font-
 .line-item b{font-weight:600;line-height:1.35;}
 .line-item:hover b{color:var(--blue-600);}
 .line-item span{font-size:var(--fs-sm);color:var(--text-3);}
+/* curso com foto: a foto ocupa as duas linhas de texto, à esquerda */
+.line-item.with-thumb{grid-template-columns:136px minmax(0,1fr) max-content;grid-template-rows:auto 1fr;}
+.line-item.with-thumb img{grid-row:1 / 3;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);}
+@media (max-width:480px){ .line-item.with-thumb{grid-template-columns:104px minmax(0,1fr);} .line-item.with-thumb img{grid-row:1 / 4;} }
 .line-item .price-green{font-size:var(--fs-md);color:var(--green-600);}
 @media (max-width:860px){ .home-cols{grid-template-columns:minmax(0,1fr);} }
 

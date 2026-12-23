@@ -96,7 +96,7 @@ function renderHome(){
     <section>
       <div class="head-row"><h2 class="section-title">Physician Academy</h2><a href="#/academy">${T('cta_btn')}</a></div>
       <p class="section-sub">${T('feat_aca_desc')}</p>
-      <div class="line-list">${allCourses().slice(0,4).map(c=>`<a class="line-item" href="#/academy/${c.slug}"><b>${esc(L(c,'title'))}</b><span class="price-green">${esc(c.price)}</span><span>${T('level_'+(c.level||'iniciante'))}, ${c.hours} ${T('hours_word')}</span></a>`).join('')}</div>
+      <div class="line-list">${allCourses().slice(0,4).map(c=>`<a class="line-item with-thumb" href="#/academy/${c.slug}"><img src="${c.img||'assets/img/course-medicina-esporte.jpg'}" alt="" loading="lazy"><b>${esc(L(c,'title'))}</b><span class="price-green">${esc(c.price)}</span><span>${T('level_'+(c.level||'iniciante'))}, ${c.hours} ${T('hours_word')}</span></a>`).join('')}</div>
     </section>
   </div>`;
 }

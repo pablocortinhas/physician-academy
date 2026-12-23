@@ -59,7 +59,7 @@ Sem texto todo em maiúsculas. Preço, duração e progresso com `tabular-nums`.
 | Botão | `.btn` + `-primary`, `-success`, `-outline`, `-white`, `-light` | Um tamanho (44). `.btn-sm` (36; 44 no celular) só dentro de lista ou formulário secundário |
 | Título de página | `.page-title` + `.page-sub` | Igual em todas as telas internas, com `.crumbs` acima |
 | Foto com título | `.hero` | Home, catálogo e conteúdo gratuito; texto à esquerda, na margem do conteúdo |
-| Lista com linhas | `.line-list` / `.line-item`, `.topic-row`, `.mod` | Primeira escolha para conjunto de itens |
+| Lista com linhas | `.line-list` / `.line-item`, `.topic-row`, `.mod` | Primeira escolha para conjunto de itens. Curso leva a foto à esquerda (`.with-thumb`) |
 | Caixa | `.card.card-pad`, `.aside-box` | Só formulário e chamada lateral. Nunca caixa dentro de caixa |
 | Etiqueta / categoria | `.tag` / `.cat` | Contorno fino / texto simples acima do título |
 | Pessoa | `.who-line`, `.author-block`, `.instr-big`, `.instr-mini` | Foto, nome e função; avatar em 24, 40 ou 80 |
