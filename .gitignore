@@ -6,3 +6,6 @@ materiais/
 # Segredos (Fase 2: chaves só nas variáveis dos serviços)
 .env
 .env.*
+
+# Pasta montada para publicar (tools/montar-site.js)
+_site/
